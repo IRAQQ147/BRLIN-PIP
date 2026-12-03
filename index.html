@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة الأرقام الوهمية للتفعيل</title>
+  <title>متجر التطبيقات والحزم</title>
   <style>
     * {
       box-sizing: border-box;
@@ -13,47 +13,17 @@
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(135deg, #070d19, #111f38, #0b4f6c);
+      background: linear-gradient(135deg, #060b16, #101e36, #0c4a6e);
       color: #f8fafc;
-      padding: 20px 14px 50px;
+      padding: 20px 14px 55px;
     }
 
     .container {
-      max-width: 1080px;
+      max-width: 1100px;
       margin: 0 auto;
     }
 
-    /* الإذاعة داخل الموقع */
-    .broadcast-bar {
-      background: linear-gradient(90deg, rgba(14, 165, 233, 0.25), rgba(20, 184, 166, 0.25));
-      border: 1px solid rgba(56, 189, 248, 0.45);
-      border-radius: 14px;
-      padding: 10px 16px;
-      margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.92rem;
-      font-weight: 600;
-      color: #e0f2fe;
-    }
-
-    .broadcast-bar.hidden {
-      display: none;
-    }
-
-    .broadcast-tag {
-      background: #38bdf8;
-      color: #082f49;
-      padding: 2px 10px;
-      border-radius: 999px;
-      font-size: 0.78rem;
-      font-weight: 800;
-      white-space: nowrap;
-    }
-
-    /* عبارة متحركة في وسط الشاشة */
+    /* التوقيع المتحرك في وسط الشاشة */
     .center-floating-box {
       position: fixed;
       top: 50%;
@@ -84,7 +54,7 @@
       white-space: nowrap;
     }
 
-    .close-center-btn {
+    .close-btn {
       background: rgba(255, 255, 255, 0.12);
       color: #f8fafc;
       border: 1px solid rgba(255, 255, 255, 0.22);
@@ -127,28 +97,21 @@
       color: #cbd5e1;
     }
 
-    .coupon-bar {
+    .user-session-bar {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       gap: 8px;
     }
 
-    .coupon-input {
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.78);
-      color: #fff;
-      font-size: 0.88rem;
-      width: 150px;
-      outline: none;
-    }
-
-    .coupon-status {
-      font-size: 0.82rem;
-      color: #38bdf8;
-      font-weight: 600;
+    .user-pill {
+      background: rgba(14, 165, 233, 0.18);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: #e0f2fe;
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
     }
 
     .controls {
@@ -194,7 +157,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
       gap: 16px;
     }
 
@@ -214,31 +177,28 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 12px;
       gap: 8px;
+      margin-bottom: 10px;
     }
 
-    .country-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 1.05rem;
+    .app-title {
+      margin: 0;
+      font-size: 1.08rem;
       font-weight: 800;
-      color: #f8fafc;
     }
 
-    .dial-code {
-      background: rgba(14, 165, 233, 0.2);
+    .ver-badge {
+      background: rgba(56, 189, 248, 0.2);
       color: #7dd3fc;
       border: 1px solid rgba(125, 211, 252, 0.35);
-      padding: 3px 9px;
+      padding: 2px 9px;
       border-radius: 999px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 700;
       direction: ltr;
     }
 
-    .app-tag {
+    .cat-tag {
       align-self: flex-start;
       background: rgba(20, 184, 166, 0.2);
       color: #5eead4;
@@ -251,39 +211,32 @@
     }
 
     .desc {
-      margin: 0 0 14px;
+      margin: 0 0 12px;
       font-size: 0.86rem;
       color: #cbd5e1;
       line-height: 1.5;
       flex: 1;
     }
 
-    .price-row {
+    .meta-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 0.8rem;
+      color: #94a3b8;
       margin-bottom: 12px;
       padding-top: 10px;
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
-    .price {
-      font-weight: 800;
-      font-size: 1.02rem;
-      color: #38bdf8;
+    .lock-note {
+      color: #fbbf24;
+      font-weight: 700;
     }
 
-    .old-price {
-      font-size: 0.8rem;
-      color: #94a3b8;
-      text-decoration: line-through;
-      margin-left: 6px;
-    }
-
-    .stock {
-      font-size: 0.78rem;
+    .unlock-note {
       color: #6ee7b7;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .actions {
@@ -325,7 +278,7 @@
       color: #cbd5e1;
     }
 
-    .owner-footer {
+    .footer-bar {
       margin-top: 28px;
       display: flex;
       flex-wrap: wrap;
@@ -359,7 +312,7 @@
 
     .modal {
       width: 100%;
-      max-width: 440px;
+      max-width: 450px;
       background: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
@@ -370,7 +323,7 @@
     }
 
     .modal.admin-modal {
-      max-width: 780px;
+      max-width: 820px;
     }
 
     .modal h2 {
@@ -481,186 +434,195 @@
       font-weight: 700;
       cursor: pointer;
     }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
   </style>
 </head>
 <body>
-  <div id="broadcastBar" class="broadcast-bar hidden" role="region" aria-label="إذاعة الموقع">
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <span class="broadcast-tag">إذاعة</span>
-      <span id="broadcastText"></span>
-    </div>
-    <button id="closeBroadcastBtn" class="close-center-btn" type="button" aria-label="إخفاء الإذاعة">×</button>
-  </div>
-
   <div id="centerFloatingBox" class="center-floating-box" role="status" aria-live="polite">
     <span class="center-floating-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
-    <button id="closeCenterBtn" class="close-center-btn" type="button" aria-label="إغلاق">×</button>
+    <button id="closeCenterBtn" class="close-btn" type="button" aria-label="إغلاق">×</button>
   </div>
 
   <div class="container">
     <div class="header">
       <div class="brand">
-        <h1 id="storeTitleDisplay">منصة الأرقام الوهمية للتفعيل</h1>
-        <p id="storeSubtitleDisplay">أرقام دولية جاهزة لاستلام كود التفعيل (SMS) لجميع التطبيقات.</p>
+        <h1 id="storeTitleDisplay">متجر التطبيقات والحزم</h1>
+        <p id="storeSubtitleDisplay">سجّل دخولك وأدخل كود التفعيل لتحميل التطبيقات والملفات المتاحة.</p>
       </div>
-      <div class="coupon-bar">
-        <input id="couponInput" class="coupon-input" type="text" placeholder="كود الخصم..." />
-        <button id="applyCouponBtn" class="filter-btn active" type="button">تطبيق</button>
-        <span id="couponStatus" class="coupon-status"></span>
+      <div class="user-session-bar">
+        <span id="userStatusPill" class="user-pill">زائر — غير مسجل</span>
+        <button id="openLoginBtn" class="filter-btn active" type="button">تسجيل الدخول / التفعيل</button>
+        <button id="logoutUserBtn" class="filter-btn" type="button" style="display:none;">خروج</button>
       </div>
     </div>
 
     <div class="controls">
-      <input id="searchInput" class="search-box" type="search" placeholder="ابحث باسم الدولة أو التطبيق (مثال: أمريكا، تيليجرام)..." />
+      <input id="searchInput" class="search-box" type="search" placeholder="ابحث باسم التطبيق أو النظام (أندرويد، iOS، أدوات)..." />
       <div id="categoryFilters" class="filters"></div>
     </div>
 
-    <div id="productsGrid" class="grid"></div>
-    <div id="emptyState" class="empty" style="display: none;">لا توجد أرقام مطابقة لبحثك حالياً.</div>
+    <div id="appsGrid" class="grid"></div>
+    <div id="emptyState" class="empty" style="display: none;">لا توجد تطبيقات مطابقة لبحثك حالياً.</div>
 
-    <footer class="owner-footer">
-      <span>نظام إدارة الأرقام والعروض</span>
-      <button id="openAdminBtn" class="filter-btn" type="button">لوحة تحكم المالك</button>
+    <footer class="footer-bar">
+      <span>إدارة التطبيقات وأكواد التفعيل</span>
+      <button id="openOwnerBtn" class="filter-btn" type="button">لوحة تحكم المالك</button>
     </footer>
   </div>
 
-  <!-- نافذة تفاصيل الرقم -->
-  <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- نافذة تسجيل الدخول وكود التفعيل للمستخدم -->
+  <div id="userLoginModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
-      <h2 id="modalTitle"></h2>
-      <p id="modalDesc"></p>
-      <p><strong id="modalPrice" class="price"></strong></p>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">تسجيل الدخول وكود التفعيل</h2>
+        <button id="closeUserLoginBtn" class="close-btn" type="button">×</button>
+      </div>
+      <p>أدخل اسم المستخدم وكود التفعيل الصالح لتفعيل حسابك وتحميل التطبيقات المحمية.</p>
+      <form id="userActivationForm">
+        <div style="margin-bottom:10px;">
+          <label class="field-label">اسم المستخدم أو البريد</label>
+          <input id="loginUsername" class="field-input" type="text" required placeholder="مثال: أحمد" />
+        </div>
+        <div style="margin-bottom:10px;">
+          <label class="field-label">كود التفعيل</label>
+          <input id="loginActivationCode" class="field-input" type="text" required placeholder="مثال: PRO-2026" />
+        </div>
+        <div class="modal-actions">
+          <button class="btn btn-primary" type="submit">تفعيل ودخول</button>
+          <button id="cancelUserLoginBtn" class="btn btn-secondary" type="button">إلغاء</button>
+        </div>
+        <div id="userLoginFeedback" class="status-msg" style="color:#fca5a5;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تفاصيل التطبيق -->
+  <div id="appDetailsModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <h2 id="detailTitle"></h2>
+      <p id="detailDesc"></p>
+      <p id="detailMeta"></p>
       <div class="modal-actions">
-        <button id="modalOrderBtn" class="btn btn-primary" type="button">شراء الرقم الآن</button>
-        <button id="closeModalBtn" class="btn btn-secondary" type="button">إغلاق</button>
+        <button id="detailDownloadBtn" class="btn btn-primary" type="button">تحميل التطبيق</button>
+        <button id="closeDetailBtn" class="btn btn-secondary" type="button">إغلاق</button>
       </div>
     </div>
   </div>
 
-  <!-- لوحة تحكم المالك -->
-  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- لوحة تحكم المالك لرفع الملفات وإدارة الأكواد -->
+  <div id="ownerModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal admin-modal">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">وحدة تحكم المالك</h2>
-        <button id="closeAdminBtn" class="close-center-btn" type="button">×</button>
+        <h2 style="margin:0;">لوحة تحكم المالك</h2>
+        <button id="closeOwnerBtn" class="close-btn" type="button">×</button>
       </div>
 
-      <div id="adminLoginBox">
-        <p>أدخل رمز المالك للتحكم بالأرقام المتاحة، أكواد الخصم، والإذاعة الداخلية.</p>
+      <div id="ownerLoginBox">
+        <p>أدخل رمز المالك لرفع ملفات التطبيقات، إضافة التطبيقات، وإنشاء أكواد التفعيل.</p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="adminPinInput" class="field-input" style="max-width:220px;" type="password" placeholder="رمز الدخول (الافتراضي 1234)" />
-          <button id="adminLoginBtn" class="btn btn-primary" style="max-width:140px;" type="button">دخول</button>
+          <input id="ownerPinInput" class="field-input" style="max-width:220px;" type="password" placeholder="رمز المالك (الافتراضي 1234)" />
+          <button id="ownerLoginBtn" class="btn btn-primary" style="max-width:140px;" type="button">دخول</button>
         </div>
-        <p id="adminLoginError" style="color:#fca5a5;margin-top:8px;display:none;">الرمز غير صحيح.</p>
+        <p id="ownerLoginError" style="color:#fca5a5;margin-top:8px;display:none;">رمز المالك غير صحيح.</p>
       </div>
 
-      <div id="adminPanelContent" style="display:none;">
+      <div id="ownerPanelContent" style="display:none;">
         <div class="admin-tabs">
-          <button class="admin-tab active" data-tab="tabProducts" type="button">الأرقام والباقات</button>
-          <button class="admin-tab" data-tab="tabCoupons" type="button">أكواد الخصم</button>
-          <button class="admin-tab" data-tab="tabBroadcast" type="button">الإذاعة داخل الموقع</button>
-          <button class="admin-tab" data-tab="tabSettings" type="button">الإعدادات</button>
+          <button class="admin-tab active" data-tab="tabUploadApps" type="button">رفع التطبيقات والملفات</button>
+          <button class="admin-tab" data-tab="tabActivationCodes" type="button">أكواد التفعيل</button>
+          <button class="admin-tab" data-tab="tabStoreSettings" type="button">إعدادات المتجر</button>
         </div>
 
-        <div id="tabProducts" class="admin-tab-panel">
-          <form id="productForm">
-            <input type="hidden" id="editProductId" />
+        <!-- رفع وإدارة التطبيقات -->
+        <div id="tabUploadApps" class="admin-tab-panel">
+          <form id="appUploadForm">
+            <input type="hidden" id="editAppId" />
             <div class="form-grid">
               <div>
-                <label class="field-label">الدولة والعلم</label>
-                <input id="pCountry" class="field-input" type="text" required placeholder="مثال: 🇺🇸 الولايات المتحدة" />
+                <label class="field-label">اسم التطبيق</label>
+                <input id="appNameInput" class="field-input" type="text" required placeholder="مثال: مشغل وسائط ذكي" />
               </div>
               <div>
-                <label class="field-label">رمز الاتصال الدولي</label>
-                <input id="pDialCode" class="field-input" type="text" required placeholder="مثال: +1" />
+                <label class="field-label">الفئة / النظام</label>
+                <input id="appCategoryInput" class="field-input" type="text" required placeholder="مثال: أندرويد / iOS / أدوات" />
               </div>
               <div>
-                <label class="field-label">التطبيق / التصنيف</label>
-                <input id="pCategory" class="field-input" type="text" required placeholder="مثال: تيليجرام / واتساب" />
+                <label class="field-label">رقم الإصدار</label>
+                <input id="appVersionInput" class="field-input" type="text" value="v1.0.0" placeholder="v1.0.0" />
               </div>
               <div>
-                <label class="field-label">السعر</label>
-                <input id="pPrice" class="field-input" type="text" required placeholder="مثال: 3,000 د.ع" />
-              </div>
-              <div>
-                <label class="field-label">حالة التوفر</label>
-                <input id="pStock" class="field-input" type="text" value="متاح الآن" placeholder="متاح الآن / كمية محدودة" />
-              </div>
-              <div>
-                <label class="field-label">العرض للزوار</label>
-                <select id="pVisible" class="field-select">
-                  <option value="true">معروض للزوار</option>
-                  <option value="false">مخفي مؤقتاً</option>
+                <label class="field-label">حالة التحميل</label>
+                <select id="appRequiresCodeInput" class="field-select">
+                  <option value="true">يتطلب تسجيل دخول وكود تفعيل</option>
+                  <option value="false">مجاني متاح للجميع</option>
                 </select>
               </div>
+              <div>
+                <label class="field-label">رفع ملف التطبيق من الجهاز (APK / IPA / ZIP...)</label>
+                <input id="appFileInput" class="field-input" type="file" />
+              </div>
+              <div>
+                <label class="field-label">أو رابط تحميل مباشر (اختياري)</label>
+                <input id="appUrlInput" class="field-input" type="url" placeholder="https://..." />
+              </div>
             </div>
             <div>
-              <label class="field-label">تفاصيل الرقم ومدة الصلاحية</label>
-              <textarea id="pDesc" class="field-textarea" placeholder="مثال: رقم تفعيل فوري لاستلام كود SMS مرة واحدة مع ضمان الوصول..."></textarea>
+              <label class="field-label">وصف التطبيق وملاحظات التثبيت</label>
+              <textarea id="appDescInput" class="field-textarea" placeholder="اكتب وصفاً للتطبيق ومميزاته..."></textarea>
             </div>
             <div class="modal-actions">
-              <button id="saveProductBtn" class="btn btn-primary" type="submit">إضافة الرقم</button>
-              <button id="cancelEditProductBtn" class="btn btn-secondary" type="button" style="display:none;">إلغاء التعديل</button>
+              <button id="saveAppBtn" class="btn btn-primary" type="submit">نشر التطبيق</button>
+              <button id="cancelEditAppBtn" class="btn btn-secondary" type="button" style="display:none;">إلغاء التعديل</button>
             </div>
+            <div id="uploadStatusMsg" class="status-msg"></div>
           </form>
 
-          <div id="adminProductsList" class="list-box"></div>
+          <div id="ownerAppsList" class="list-box"></div>
         </div>
 
-        <div id="tabCoupons" class="admin-tab-panel" style="display:none;">
-          <form id="couponForm">
+        <!-- إدارة أكواد التفعيل -->
+        <div id="tabActivationCodes" class="admin-tab-panel" style="display:none;">
+          <form id="activationCodeForm">
             <div class="form-grid">
               <div>
-                <label class="field-label">كود الخصم</label>
-                <input id="cCode" class="field-input" type="text" required placeholder="مثال: VIP15" />
+                <label class="field-label">كود التفعيل</label>
+                <input id="newCodeValue" class="field-input" type="text" required placeholder="مثال: VIP-2026" />
               </div>
               <div>
-                <label class="field-label">نسبة الخصم (%)</label>
-                <input id="cPercent" class="field-input" type="number" min="1" max="90" required placeholder="15" />
+                <label class="field-label">ملاحظة أو صلاحية الكود</label>
+                <input id="newCodeNote" class="field-input" type="text" placeholder="مثال: باقة كاملة / مستخدم واحد" />
               </div>
             </div>
-            <button class="btn btn-primary" type="submit">إضافة كود الخصم</button>
+            <button class="btn btn-primary" type="submit">إضافة كود التفعيل</button>
           </form>
-          <div id="adminCouponsList" class="list-box"></div>
+          <div id="ownerCodesList" class="list-box"></div>
         </div>
 
-        <div id="tabBroadcast" class="admin-tab-panel" style="display:none;">
-          <label class="field-label">نص الإذاعة داخل الموقع</label>
-          <textarea id="bMessage" class="field-textarea" placeholder="مثال: تم توفير أرقام جديدة للولايات المتحدة وبريطانيا بتسليم فوري..."></textarea>
-          <div style="margin-top:8px;">
-            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;cursor:pointer;">
-              <input id="bActive" type="checkbox" />
-              <span>تفعيل عرض الإذاعة للزوار في أعلى الموقع</span>
-            </label>
-          </div>
-          <div class="modal-actions">
-            <button id="saveBroadcastBtn" class="btn btn-primary" type="button">نشر الإذاعة</button>
-            <button id="clearBroadcastBtn" class="btn btn-secondary" type="button">إخفاء الإذاعة</button>
-          </div>
-        </div>
-
-        <div id="tabSettings" class="admin-tab-panel" style="display:none;">
+        <!-- إعدادات المتجر -->
+        <div id="tabStoreSettings" class="admin-tab-panel" style="display:none;">
           <div class="form-grid">
             <div>
-              <label class="field-label">رقم الواتساب لاستلام الطلبات (بدون +)</label>
-              <input id="sWhatsapp" class="field-input" type="text" />
+              <label class="field-label">اسم المتجر</label>
+              <input id="setStoreTitle" class="field-input" type="text" />
+            </div>
+            <div>
+              <label class="field-label">وصف المتجر</label>
+              <input id="setStoreSubtitle" class="field-input" type="text" />
             </div>
             <div>
               <label class="field-label">رمز دخول لوحة المالك</label>
-              <input id="sPin" class="field-input" type="text" />
-            </div>
-            <div>
-              <label class="field-label">عنوان الموقع</label>
-              <input id="sTitle" class="field-input" type="text" />
-            </div>
-            <div>
-              <label class="field-label">وصف الموقع</label>
-              <input id="sSubtitle" class="field-input" type="text" />
+              <input id="setOwnerPin" class="field-input" type="text" />
             </div>
           </div>
           <div class="modal-actions">
-            <button id="saveSettingsBtn" class="btn btn-primary" type="button">حفظ الإعدادات</button>
-            <button id="resetDefaultBtn" class="btn btn-danger" type="button">استعادة البيانات الافتراضية</button>
+            <button id="saveStoreSettingsBtn" class="btn btn-primary" type="button">حفظ الإعدادات</button>
+            <button id="resetStoreBtn" class="btn btn-danger" type="button">استعادة الافتراضي</button>
           </div>
         </div>
       </div>
@@ -668,168 +630,203 @@
   </div>
 
   <script>
-    const STORAGE_KEY = "BRLIN_PIP_VIRTUAL_NUMBERS_V1";
+    const META_STORAGE_KEY = "BRLIN_PIP_APPSTORE_META_V1";
+    const SESSION_STORAGE_KEY = "BRLIN_PIP_APPSTORE_SESSION_V1";
+    const DB_NAME = "BRLIN_PIP_APPSTORE_FILES_DB";
+    const DB_VERSION = 1;
+    const FILE_STORE = "app_files";
 
-    const DEFAULT_STATE = {
-      whatsappNumber: "9647700000000",
-      adminPin: "1234",
-      storeTitle: "منصة الأرقام الوهمية للتفعيل",
-      storeSubtitle: "أرقام دولية جاهزة لاستلام كود التفعيل (SMS) لجميع التطبيقات.",
-      broadcast: {
-        active: true,
-        text: "تتوفر أرقام جديدة للتفعيل الفوري على تيليجرام وواتساب."
-      },
-      coupons: [
-        { code: "RAWAD10", percent: 10, active: true }
+    const DEFAULT_META = {
+      ownerPin: "1234",
+      storeTitle: "متجر التطبيقات والحزم",
+      storeSubtitle: "سجّل دخولك وأدخل كود التفعيل لتحميل التطبيقات والملفات المتاحة.",
+      activationCodes: [
+        { code: "PRO-2026", note: "كود تفعيل افتراضي", active: true }
       ],
-      numbers: [
+      apps: [
         {
           id: 1,
-          country: "🇺🇸 الولايات المتحدة",
-          dialCode: "+1",
-          category: "تيليجرام",
-          price: "2,500 د.ع",
-          stock: "متاح الآن",
-          visible: true,
-          description: "رقم أمريكي مخصص لتفعيل حساب تيليجرام واستلام كود التحقق فوراً."
+          name: "أداة فحص الشبكة والاتصال",
+          category: "أدوات",
+          version: "v2.1.0",
+          requiresCode: true,
+          fileId: null,
+          fileName: "",
+          fileSize: 0,
+          downloadUrl: "",
+          description: "تطبيق عملي لفحص استقرار الشبكة وقياس سرعة الاستجابة وتنظيم إعدادات الاتصال."
         },
         {
           id: 2,
-          country: "🇬🇧 المملكة المتحدة",
-          dialCode: "+44",
-          category: "واتساب",
-          price: "4,000 د.ع",
-          stock: "متاح الآن",
-          visible: true,
-          description: "رقم بريطاني لتفعيل واتساب العادي أو الأعمال مع ضمان وصول رسالة الكود."
-        },
-        {
-          id: 3,
-          country: "🇹🇷 تركيا",
-          dialCode: "+90",
-          category: "تيليجرام",
-          price: "3,500 د.ع",
-          stock: "كمية محدودة",
-          visible: true,
-          description: "رقم تركي سريع الاستلام لتفعيل الحسابات والخدمات الإلكترونية."
-        },
-        {
-          id: 4,
-          country: "🇦🇪 الإمارات",
-          dialCode: "+971",
-          category: "واتساب",
-          price: "6,000 د.ع",
-          stock: "متاح الآن",
-          visible: true,
-          description: "رقم إماراتي مميز للتفعيل الفوري مع دعم فني مباشر."
-        },
-        {
-          id: 5,
-          country: "🇳🇱 هولندا",
-          dialCode: "+31",
-          category: "جوجل وخدمات",
-          price: "3,000 د.ع",
-          stock: "متاح الآن",
-          visible: true,
-          description: "رقم أوروبي لتفعيل حسابات جوجل، تويتر، والمنصات العالمية."
+          name: "مدير الملاحظات والملفات السريع",
+          category: "إنتاجية",
+          version: "v1.4.2",
+          requiresCode: false,
+          fileId: null,
+          fileName: "",
+          fileSize: 0,
+          downloadUrl: "",
+          description: "حزمة خفيفة لتنظيم الملاحظات والمهام اليومية مع بحث سريع وواجهة عربية."
         }
       ]
     };
 
-    function loadState() {
+    function loadMeta() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const raw = localStorage.getItem(META_STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_META));
         const parsed = JSON.parse(raw);
         return {
-          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...JSON.parse(JSON.stringify(DEFAULT_META)),
           ...parsed,
-          broadcast: { ...DEFAULT_STATE.broadcast, ...(parsed.broadcast || {}) },
-          coupons: Array.isArray(parsed.coupons) ? parsed.coupons : [...DEFAULT_STATE.coupons],
-          numbers: Array.isArray(parsed.numbers) ? parsed.numbers : [...DEFAULT_STATE.numbers]
+          activationCodes: Array.isArray(parsed.activationCodes) ? parsed.activationCodes : [...DEFAULT_META.activationCodes],
+          apps: Array.isArray(parsed.apps) ? parsed.apps : [...DEFAULT_META.apps]
         };
       } catch {
-        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        return JSON.parse(JSON.stringify(DEFAULT_META));
       }
     }
 
-    let state = loadState();
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    let meta = loadMeta();
+    let session = loadSession();
     let activeCategory = "الكل";
     let searchQuery = "";
-    let appliedCoupon = null;
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    function saveMeta() {
+      localStorage.setItem(META_STORAGE_KEY, JSON.stringify(meta));
     }
 
-    function parseNumericPrice(priceStr) {
-      const cleaned = String(priceStr || "").replace(/[^0-9.]/g, "");
-      const num = parseFloat(cleaned);
-      return Number.isNaN(num) ? null : num;
-    }
-
-    function getCurrencySuffix(priceStr) {
-      return String(priceStr || "").replace(/[0-9.,\s]/g, "").trim();
-    }
-
-    function formatPriceWithCoupon(priceStr) {
-      if (!appliedCoupon) return { display: priceStr, finalText: priceStr };
-      const num = parseNumericPrice(priceStr);
-      if (num === null) {
-        const text = `${priceStr} (خصم ${appliedCoupon.percent}%)`;
-        return { display: text, finalText: text };
+    function saveSession(val) {
+      session = val;
+      if (val) {
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(val));
+      } else {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
       }
-      const discounted = Math.round(num * (1 - appliedCoupon.percent / 100));
-      const suffix = getCurrencySuffix(priceStr);
-      const formattedNew = `${discounted.toLocaleString("en-US")}${suffix ? " " + suffix : ""}`;
-      return {
-        display: `<span class="old-price">${priceStr}</span><span>${formattedNew}</span>`,
-        finalText: `${formattedNew} بعد خصم ${appliedCoupon.percent}% بكود ${appliedCoupon.code}`
-      };
     }
 
-    const broadcastBar = document.getElementById("broadcastBar");
-    const broadcastText = document.getElementById("broadcastText");
-    const closeBroadcastBtn = document.getElementById("closeBroadcastBtn");
+    // قاعدة بيانات IndexedDB لتخزين الملفات المرفوعة محلياً
+    function openFilesDB() {
+      return new Promise((resolve, reject) => {
+        if (!("indexedDB" in window)) {
+          reject(new Error("IndexedDB غير مدعوم في هذا المتصفح"));
+          return;
+        }
+        const req = indexedDB.open(DB_NAME, DB_VERSION);
+        req.onupgradeneeded = e => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(FILE_STORE)) {
+            db.createObjectStore(FILE_STORE, { keyPath: "id" });
+          }
+        };
+        req.onsuccess = e => resolve(e.target.result);
+        req.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function saveUploadedFile(file) {
+      const db = await openFilesDB();
+      const buffer = await file.arrayBuffer();
+      const id = "file_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(FILE_STORE, "readwrite");
+        const store = tx.objectStore(FILE_STORE);
+        const request = store.put({
+          id,
+          name: file.name,
+          type: file.type || "application/octet-stream",
+          size: file.size,
+          data: buffer
+        });
+        request.onsuccess = () => resolve({ fileId: id, fileName: file.name, fileSize: file.size });
+        request.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function getUploadedFile(fileId) {
+      if (!fileId) return null;
+      const db = await openFilesDB();
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(FILE_STORE, "readonly");
+        const store = tx.objectStore(FILE_STORE);
+        const request = store.get(fileId);
+        request.onsuccess = e => resolve(e.target.result || null);
+        request.onerror = e => reject(e.target.error);
+      });
+    }
+
+    async function deleteUploadedFile(fileId) {
+      if (!fileId) return;
+      try {
+        const db = await openFilesDB();
+        const tx = db.transaction(FILE_STORE, "readwrite");
+        tx.objectStore(FILE_STORE).delete(fileId);
+      } catch {}
+    }
+
+    function formatBytes(bytes) {
+      if (!bytes || bytes <= 0) return "";
+      const units = ["بايت", "ك.ب", "م.ب", "ج.ب"];
+      let i = 0;
+      let val = bytes;
+      while (val >= 1024 && i < units.length - 1) {
+        val /= 1024;
+        i++;
+      }
+      return `${val.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
+    }
+
+    function isUserActivated() {
+      if (!session || !session.username || !session.code) return false;
+      return meta.activationCodes.some(
+        c => c.active && c.code.toUpperCase() === String(session.code).toUpperCase()
+      );
+    }
+
+    // عناصر الواجهة
     const centerFloatingBox = document.getElementById("centerFloatingBox");
     const closeCenterBtn = document.getElementById("closeCenterBtn");
     const storeTitleDisplay = document.getElementById("storeTitleDisplay");
     const storeSubtitleDisplay = document.getElementById("storeSubtitleDisplay");
-    const couponInput = document.getElementById("couponInput");
-    const applyCouponBtn = document.getElementById("applyCouponBtn");
-    const couponStatus = document.getElementById("couponStatus");
+    const userStatusPill = document.getElementById("userStatusPill");
+    const openLoginBtn = document.getElementById("openLoginBtn");
+    const logoutUserBtn = document.getElementById("logoutUserBtn");
     const filtersEl = document.getElementById("categoryFilters");
-    const gridEl = document.getElementById("productsGrid");
-    const emptyEl = document.getElementById("emptyState");
-    const searchEl = document.getElementById("searchInput");
+    const appsGrid = document.getElementById("appsGrid");
+    const emptyState = document.getElementById("emptyState");
+    const searchInput = document.getElementById("searchInput");
 
-    const modalEl = document.getElementById("productModal");
-    const modalTitle = document.getElementById("modalTitle");
-    const modalDesc = document.getElementById("modalDesc");
-    const modalPrice = document.getElementById("modalPrice");
-    const modalOrderBtn = document.getElementById("modalOrderBtn");
-    const closeModalBtn = document.getElementById("closeModalBtn");
+    function renderHeaderAndUserState() {
+      storeTitleDisplay.textContent = meta.storeTitle || DEFAULT_META.storeTitle;
+      storeSubtitleDisplay.textContent = meta.storeSubtitle || DEFAULT_META.storeSubtitle;
+      document.title = meta.storeTitle || DEFAULT_META.storeTitle;
 
-    function renderBroadcastAndHeader() {
-      storeTitleDisplay.textContent = state.storeTitle || DEFAULT_STATE.storeTitle;
-      storeSubtitleDisplay.textContent = state.storeSubtitle || DEFAULT_STATE.storeSubtitle;
-      document.title = state.storeTitle || DEFAULT_STATE.storeTitle;
-
-      if (state.broadcast.active && state.broadcast.text.trim()) {
-        broadcastText.textContent = state.broadcast.text.trim();
-        broadcastBar.classList.remove("hidden");
+      if (isUserActivated()) {
+        userStatusPill.textContent = `مفعل: ${session.username} (${session.code})`;
+        openLoginBtn.textContent = "تغيير الكود";
+        logoutUserBtn.style.display = "inline-block";
       } else {
-        broadcastBar.classList.add("hidden");
+        userStatusPill.textContent = "زائر — غير مفعل";
+        openLoginBtn.textContent = "تسجيل الدخول / التفعيل";
+        logoutUserBtn.style.display = "none";
       }
     }
 
     function renderFilters() {
-      const visibleItems = state.numbers.filter(n => n.visible !== false);
-      const categories = ["الكل", ...new Set(visibleItems.map(n => n.category).filter(Boolean))];
-      if (!categories.includes(activeCategory)) activeCategory = "الكل";
+      const cats = ["الكل", ...new Set(meta.apps.map(a => a.category).filter(Boolean))];
+      if (!cats.includes(activeCategory)) activeCategory = "الكل";
 
       filtersEl.innerHTML = "";
-      categories.forEach(cat => {
+      cats.forEach(cat => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
@@ -837,412 +834,465 @@
         btn.addEventListener("click", () => {
           activeCategory = cat;
           renderFilters();
-          renderItems();
+          renderApps();
         });
         filtersEl.appendChild(btn);
       });
     }
 
-    function orderNumber(item) {
-      const priceInfo = formatPriceWithCoupon(item.price);
-      const msg = encodeURIComponent(
-        `مرحباً، أريد شراء رقم وهمي:\nالدولة: ${item.country} (${item.dialCode})\nالتطبيق: ${item.category}\nالسعر: ${priceInfo.finalText}`
-      );
-      window.open(`https://wa.me/${state.whatsappNumber}?text=${msg}`, "_blank", "noopener");
+    // نافذة تسجيل الدخول وكود التفعيل
+    const userLoginModal = document.getElementById("userLoginModal");
+    const closeUserLoginBtn = document.getElementById("closeUserLoginBtn");
+    const cancelUserLoginBtn = document.getElementById("cancelUserLoginBtn");
+    const userActivationForm = document.getElementById("userActivationForm");
+    const loginUsername = document.getElementById("loginUsername");
+    const loginActivationCode = document.getElementById("loginActivationCode");
+    const userLoginFeedback = document.getElementById("userLoginFeedback");
+
+    function openUserLoginModal() {
+      userLoginFeedback.textContent = "";
+      if (session) {
+        loginUsername.value = session.username || "";
+        loginActivationCode.value = session.code || "";
+      }
+      userLoginModal.classList.add("open");
     }
 
-    function openModal(item) {
-      const priceInfo = formatPriceWithCoupon(item.price);
-      modalTitle.textContent = `${item.country} (${item.dialCode}) — ${item.category}`;
-      modalDesc.textContent = item.description || "";
-      modalPrice.innerHTML = priceInfo.display;
-      modalOrderBtn.onclick = () => orderNumber(item);
-      modalEl.classList.add("open");
+    userActivationForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const uname = loginUsername.value.trim();
+      const code = loginActivationCode.value.trim().toUpperCase();
+      const valid = meta.activationCodes.find(c => c.active && c.code.toUpperCase() === code);
+      if (!valid) {
+        userLoginFeedback.textContent = "كود التفعيل غير صحيح أو متوقف.";
+        return;
+      }
+      saveSession({ username: uname, code: valid.code });
+      userLoginModal.classList.remove("open");
+      renderHeaderAndUserState();
+      renderApps();
+    });
+
+    logoutUserBtn.addEventListener("click", () => {
+      saveSession(null);
+      renderHeaderAndUserState();
+      renderApps();
+    });
+
+    closeUserLoginBtn.addEventListener("click", () => userLoginModal.classList.remove("open"));
+    cancelUserLoginBtn.addEventListener("click", () => userLoginModal.classList.remove("open"));
+    userLoginModal.addEventListener("click", e => {
+      if (e.target === userLoginModal) userLoginModal.classList.remove("open"));
+    });
+
+    // تحميل التطبيق أو فتح نافذة التفعيل
+    async function triggerDownload(app) {
+      if (app.requiresCode && !isUserActivated()) {
+        openUserLoginModal();
+        return;
+      }
+
+      if (app.fileId) {
+        try {
+          const record = await getUploadedFile(app.fileId);
+          if (record && record.data) {
+            const blob = new Blob([record.data], { type: record.type || "application/octet-stream" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = record.name || `${app.name}.bin`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 4000);
+            return;
+          }
+        } catch {}
+      }
+
+      if (app.downloadUrl) {
+        window.open(app.downloadUrl, "_blank", "noopener");
+        return;
+      }
+
+      alert("لم يتم إرفاق ملف أو رابط تحميل لهذا التطبيق بعد.");
     }
 
-    function renderItems() {
+    // نافذة تفاصيل التطبيق
+    const appDetailsModal = document.getElementById("appDetailsModal");
+    const detailTitle = document.getElementById("detailTitle");
+    const detailDesc = document.getElementById("detailDesc");
+    const detailMeta = document.getElementById("detailMeta");
+    const detailDownloadBtn = document.getElementById("detailDownloadBtn");
+    const closeDetailBtn = document.getElementById("closeDetailBtn");
+
+    function openAppDetails(app) {
+      detailTitle.textContent = `${app.name} (${app.version || ""})`;
+      detailDesc.textContent = app.description || "";
+      const fileInfo = app.fileName
+        ? `الملف: ${app.fileName}${app.fileSize ? " — " + formatBytes(app.fileSize) : ""}`
+        : app.downloadUrl
+          ? "المصدر: رابط تحميل خارجي"
+          : "الملف: غير مرفق بعد";
+      detailMeta.textContent = `${fileInfo} | ${app.requiresCode ? "يتطلب كود تفعيل" : "متاح للجميع"}`;
+      detailDownloadBtn.onclick = () => triggerDownload(app);
+      appDetailsModal.classList.add("open");
+    }
+
+    closeDetailBtn.addEventListener("click", () => appDetailsModal.classList.remove("open"));
+    appDetailsModal.addEventListener("click", e => {
+      if (e.target === appDetailsModal) appDetailsModal.classList.remove("open");
+    });
+
+    function renderApps() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = state.numbers.filter(item => {
-        if (item.visible === false) return false;
-        const matchCat = activeCategory === "الكل" || item.category === activeCategory;
+      const unlocked = isUserActivated();
+
+      const filtered = meta.apps.filter(app => {
+        const matchCat = activeCategory === "الكل" || app.category === activeCategory;
         const matchText =
           !q ||
-          String(item.country || "").toLowerCase().includes(q) ||
-          String(item.dialCode || "").toLowerCase().includes(q) ||
-          String(item.category || "").toLowerCase().includes(q) ||
-          String(item.description || "").toLowerCase().includes(q);
+          String(app.name || "").toLowerCase().includes(q) ||
+          String(app.category || "").toLowerCase().includes(q) ||
+          String(app.description || "").toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
-      gridEl.innerHTML = "";
+      appsGrid.innerHTML = "";
       if (!filtered.length) {
-        emptyEl.style.display = "block";
+        emptyState.style.display = "block";
         return;
       }
 
-      emptyEl.style.display = "none";
-      filtered.forEach(item => {
-        const priceInfo = formatPriceWithCoupon(item.price);
+      emptyState.style.display = "none";
+      filtered.forEach(app => {
         const card = document.createElement("article");
         card.className = "card";
+        const needsActivation = Boolean(app.requiresCode) && !unlocked;
+        const statusLabel = app.requiresCode
+          ? (unlocked ? `<span class="unlock-note">مفعّل للتحميل</span>` : `<span class="lock-note">يتطلب كود تفعيل</span>`)
+          : `<span class="unlock-note">متاح مباشرة</span>`;
+        const sizeText = app.fileSize ? formatBytes(app.fileSize) : (app.downloadUrl ? "رابط خارجي" : "بانتظار الملف");
+
         card.innerHTML = `
           <div class="card-top">
-            <span class="country-badge">${item.country}</span>
-            <span class="dial-code">${item.dialCode}</span>
+            <h2 class="app-title">${app.name}</h2>
+            <span class="ver-badge">${app.version || "v1.0"}</span>
           </div>
-          <span class="app-tag">${item.category}</span>
-          <p class="desc">${item.description || ""}</p>
-          <div class="price-row">
-            <div class="price">${priceInfo.display}</div>
-            <span class="stock">${item.stock || ""}</span>
+          <span class="cat-tag">${app.category || "عام"}</span>
+          <p class="desc">${app.description || ""}</p>
+          <div class="meta-row">
+            <span>${sizeText}</span>
+            ${statusLabel}
           </div>
           <div class="actions">
-            <button class="btn btn-primary" type="button">شراء الرقم</button>
+            <button class="btn btn-primary" type="button">${needsActivation ? "تفعيل وتحميل" : "تحميل"}</button>
             <button class="btn btn-secondary" type="button">التفاصيل</button>
           </div>
         `;
-        const [orderBtn, detailsBtn] = card.querySelectorAll("button");
-        orderBtn.addEventListener("click", () => orderNumber(item));
-        detailsBtn.addEventListener("click", () => openModal(item));
-        gridEl.appendChild(card);
+
+        const [dlBtn, detBtn] = card.querySelectorAll("button");
+        dlBtn.addEventListener("click", () => triggerDownload(app));
+        detBtn.addEventListener("click", () => openAppDetails(app));
+        appsGrid.appendChild(card);
       });
     }
 
-    function applyCouponCode() {
-      const code = couponInput.value.trim().toUpperCase();
-      if (!code) {
-        appliedCoupon = null;
-        couponStatus.textContent = "";
-        renderItems();
-        return;
-      }
-      const found = state.coupons.find(c => c.active && c.code.toUpperCase() === code);
-      if (found) {
-        appliedCoupon = found;
-        couponStatus.textContent = `خصم ${found.percent}% مفعّل`;
-        renderItems();
-      } else {
-        appliedCoupon = null;
-        couponStatus.textContent = "كود غير صالح";
-        renderItems();
-      }
-    }
-
     // لوحة تحكم المالك
-    const openAdminBtn = document.getElementById("openAdminBtn");
-    const adminModal = document.getElementById("adminModal");
-    const closeAdminBtn = document.getElementById("closeAdminBtn");
-    const adminLoginBox = document.getElementById("adminLoginBox");
-    const adminPanelContent = document.getElementById("adminPanelContent");
-    const adminPinInput = document.getElementById("adminPinInput");
-    const adminLoginBtn = document.getElementById("adminLoginBtn");
-    const adminLoginError = document.getElementById("adminLoginError");
+    const openOwnerBtn = document.getElementById("openOwnerBtn");
+    const ownerModal = document.getElementById("ownerModal");
+    const closeOwnerBtn = document.getElementById("closeOwnerBtn");
+    const ownerLoginBox = document.getElementById("ownerLoginBox");
+    const ownerPanelContent = document.getElementById("ownerPanelContent");
+    const ownerPinInput = document.getElementById("ownerPinInput");
+    const ownerLoginBtn = document.getElementById("ownerLoginBtn");
+    const ownerLoginError = document.getElementById("ownerLoginError");
 
-    let isAdminUnlocked = false;
+    let isOwnerUnlocked = false;
 
-    function openAdminModal() {
-      adminModal.classList.add("open");
-      if (isAdminUnlocked) {
-        adminLoginBox.style.display = "none";
-        adminPanelContent.style.display = "block";
-        populateAdminForms();
+    function openOwnerModal() {
+      ownerModal.classList.add("open");
+      if (isOwnerUnlocked) {
+        ownerLoginBox.style.display = "none";
+        ownerPanelContent.style.display = "block";
+        populateOwnerPanel();
       } else {
-        adminLoginBox.style.display = "block";
-        adminPanelContent.style.display = "none";
-        adminPinInput.value = "";
-        adminLoginError.style.display = "none";
+        ownerLoginBox.style.display = "block";
+        ownerPanelContent.style.display = "none";
+        ownerPinInput.value = "";
+        ownerLoginError.style.display = "none";
       }
     }
 
-    adminLoginBtn.addEventListener("click", () => {
-      if (adminPinInput.value.trim() === String(state.adminPin)) {
-        isAdminUnlocked = true;
-        adminLoginError.style.display = "none";
-        adminLoginBox.style.display = "none";
-        adminPanelContent.style.display = "block";
-        populateAdminForms();
+    ownerLoginBtn.addEventListener("click", () => {
+      if (ownerPinInput.value.trim() === String(meta.ownerPin)) {
+        isOwnerUnlocked = true;
+        ownerLoginError.style.display = "none";
+        ownerLoginBox.style.display = "none";
+        ownerPanelContent.style.display = "block";
+        populateOwnerPanel();
       } else {
-        adminLoginError.style.display = "block";
+        ownerLoginError.style.display = "block";
       }
     });
 
-    closeAdminBtn.addEventListener("click", () => adminModal.classList.remove("open"));
-    adminModal.addEventListener("click", e => {
-      if (e.target === adminModal) adminModal.classList.remove("open");
+    closeOwnerBtn.addEventListener("click", () => ownerModal.classList.remove("open"));
+    ownerModal.addEventListener("click", e => {
+      if (e.target === ownerModal) ownerModal.classList.remove("open");
     });
 
-    document.addEventListener("keydown", e => {
-      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
-        e.preventDefault();
-        openAdminModal();
-      }
-    });
-
-    document.querySelectorAll(".admin-tab").forEach(tabBtn => {
-      tabBtn.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
         document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
-        tabBtn.classList.add("active");
-        const targetId = tabBtn.dataset.tab;
-        document.querySelectorAll(".admin-tab-panel").forEach(panel => {
-          panel.style.display = panel.id === targetId ? "block" : "none";
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        document.querySelectorAll(".admin-tab-panel").forEach(p => {
+          p.style.display = p.id === target ? "block" : "none";
         });
       });
     });
 
-    const productForm = document.getElementById("productForm");
-    const editProductId = document.getElementById("editProductId");
-    const pCountry = document.getElementById("pCountry");
-    const pDialCode = document.getElementById("pDialCode");
-    const pCategory = document.getElementById("pCategory");
-    const pPrice = document.getElementById("pPrice");
-    const pStock = document.getElementById("pStock");
-    const pVisible = document.getElementById("pVisible");
-    const pDesc = document.getElementById("pDesc");
-    const saveProductBtn = document.getElementById("saveProductBtn");
-    const cancelEditProductBtn = document.getElementById("cancelEditProductBtn");
-    const adminProductsList = document.getElementById("adminProductsList");
+    const appUploadForm = document.getElementById("appUploadForm");
+    const editAppId = document.getElementById("editAppId");
+    const appNameInput = document.getElementById("appNameInput");
+    const appCategoryInput = document.getElementById("appCategoryInput");
+    const appVersionInput = document.getElementById("appVersionInput");
+    const appRequiresCodeInput = document.getElementById("appRequiresCodeInput");
+    const appFileInput = document.getElementById("appFileInput");
+    const appUrlInput = document.getElementById("appUrlInput");
+    const appDescInput = document.getElementById("appDescInput");
+    const saveAppBtn = document.getElementById("saveAppBtn");
+    const cancelEditAppBtn = document.getElementById("cancelEditAppBtn");
+    const uploadStatusMsg = document.getElementById("uploadStatusMsg");
+    const ownerAppsList = document.getElementById("ownerAppsList");
 
-    function resetProductForm() {
-      editProductId.value = "";
-      productForm.reset();
-      pStock.value = "متاح الآن";
-      pVisible.value = "true";
-      saveProductBtn.textContent = "إضافة الرقم";
-      cancelEditProductBtn.style.display = "none";
+    function resetAppForm() {
+      editAppId.value = "";
+      appUploadForm.reset();
+      appVersionInput.value = "v1.0.0";
+      appRequiresCodeInput.value = "true";
+      saveAppBtn.textContent = "نشر التطبيق";
+      cancelEditAppBtn.style.display = "none";
     }
 
-    cancelEditProductBtn.addEventListener("click", resetProductForm);
-
-    productForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const payload = {
-        country: pCountry.value.trim(),
-        dialCode: pDialCode.value.trim(),
-        category: pCategory.value.trim() || "عام",
-        price: pPrice.value.trim(),
-        stock: pStock.value.trim() || "متاح الآن",
-        visible: pVisible.value === "true",
-        description: pDesc.value.trim()
-      };
-
-      if (editProductId.value) {
-        const idNum = Number(editProductId.value);
-        state.numbers = state.numbers.map(item => item.id === idNum ? { ...item, ...payload } : item);
-      } else {
-        const nextId = state.numbers.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
-        state.numbers.push({ id: nextId, ...payload });
-      }
-
-      saveState();
-      resetProductForm();
-      renderFilters();
-      renderItems();
-      renderAdminProductsList();
+    cancelEditAppBtn.addEventListener("click", () => {
+      resetAppForm();
+      uploadStatusMsg.textContent = "";
     });
 
-    function renderAdminProductsList() {
-      adminProductsList.innerHTML = "";
-      if (!state.numbers.length) {
-        adminProductsList.innerHTML = `<div class="list-item">لا توجد أرقام مضافة حالياً.</div>`;
+    appUploadForm.addEventListener("submit", async e => {
+      e.preventDefault();
+      uploadStatusMsg.textContent = "جاري حفظ البيانات والملف...";
+
+      const existingId = editAppId.value ? Number(editAppId.value) : null;
+      const existingApp = existingId ? meta.apps.find(a => a.id === existingId) : null;
+
+      let fileId = existingApp ? existingApp.fileId : null;
+      let fileName = existingApp ? existingApp.fileName : "";
+      let fileSize = existingApp ? existingApp.fileSize : 0;
+
+      const selectedFile = appFileInput.files && appFileInput.files[0];
+      if (selectedFile) {
+        try {
+          if (fileId) await deleteUploadedFile(fileId);
+          const saved = await saveUploadedFile(selectedFile);
+          fileId = saved.fileId;
+          fileName = saved.fileName;
+          fileSize = saved.fileSize;
+        } catch (err) {
+          uploadStatusMsg.textContent = "تعذر حفظ الملف في قاعدة المتصفح، يمكنك وضع رابط مباشر بدلاً من ذلك.";
+        }
+      }
+
+      const payload = {
+        name: appNameInput.value.trim(),
+        category: appCategoryInput.value.trim() || "عام",
+        version: appVersionInput.value.trim() || "v1.0",
+        requiresCode: appRequiresCodeInput.value === "true",
+        fileId,
+        fileName,
+        fileSize,
+        downloadUrl: appUrlInput.value.trim(),
+        description: appDescInput.value.trim()
+      };
+
+      if (existingId && existingApp) {
+        meta.apps = meta.apps.map(a => a.id === existingId ? { ...a, ...payload } : a);
+      } else {
+        const nextId = meta.apps.reduce((m, a) => Math.max(m, Number(a.id) || 0), 0) + 1;
+        meta.apps.push({ id: nextId, ...payload });
+      }
+
+      saveMeta();
+      resetAppForm();
+      renderFilters();
+      renderApps();
+      renderOwnerAppsList();
+      uploadStatusMsg.textContent = "تم حفظ التطبيق وتحديث المتجر.";
+    });
+
+    function renderOwnerAppsList() {
+      ownerAppsList.innerHTML = "";
+      if (!meta.apps.length) {
+        ownerAppsList.innerHTML = `<div class="list-item">لا توجد تطبيقات مضافة حالياً.</div>`;
         return;
       }
 
-      state.numbers.forEach(item => {
+      meta.apps.forEach(app => {
         const row = document.createElement("div");
         row.className = "list-item";
-        const statusText = item.visible === false ? "مخفي" : "معروض";
+        const sourceInfo = app.fileName ? `ملف: ${app.fileName}` : (app.downloadUrl ? "رابط خارجي" : "بدون ملف");
         row.innerHTML = `
           <div>
-            <strong>${item.country} (${item.dialCode})</strong> — ${item.category} • <span>${item.price}</span> • <em>${statusText}</em>
+            <strong>${app.name}</strong> (${app.version || ""}) — ${app.category} • <span>${sourceInfo}</span> • <em>${app.requiresCode ? "بكود" : "مجاني"}</em>
           </div>
           <div class="item-actions">
-            <button class="mini-btn btn-secondary" type="button">${item.visible === false ? "إظهار" : "إخفاء"}</button>
             <button class="mini-btn btn-primary" type="button">تعديل</button>
             <button class="mini-btn btn-danger" type="button">حذف</button>
           </div>
         `;
-        const [toggleBtn, editBtn, delBtn] = row.querySelectorAll("button");
-
-        toggleBtn.addEventListener("click", () => {
-          item.visible = item.visible === false ? true : false;
-          saveState();
-          renderFilters();
-          renderItems();
-          renderAdminProductsList();
-        });
+        const [editBtn, delBtn] = row.querySelectorAll("button");
 
         editBtn.addEventListener("click", () => {
-          editProductId.value = item.id;
-          pCountry.value = item.country;
-          pDialCode.value = item.dialCode;
-          pCategory.value = item.category;
-          pPrice.value = item.price;
-          pStock.value = item.stock || "متاح الآن";
-          pVisible.value = item.visible === false ? "false" : "true";
-          pDesc.value = item.description || "";
-          saveProductBtn.textContent = "حفظ التعديل";
-          cancelEditProductBtn.style.display = "inline-block";
+          editAppId.value = app.id;
+          appNameInput.value = app.name;
+          appCategoryInput.value = app.category;
+          appVersionInput.value = app.version || "v1.0";
+          appRequiresCodeInput.value = app.requiresCode ? "true" : "false";
+          appUrlInput.value = app.downloadUrl || "";
+          appDescInput.value = app.description || "";
+          saveAppBtn.textContent = "حفظ التعديل";
+          cancelEditAppBtn.style.display = "inline-block";
+          uploadStatusMsg.textContent = app.fileName ? `الملف الحالي: ${app.fileName} (اختر ملفاً جديداً فقط إذا أردت استبداله)` : "";
         });
 
-        delBtn.addEventListener("click", () => {
-          state.numbers = state.numbers.filter(n => n.id !== item.id);
-          saveState();
+        delBtn.addEventListener("click", async () => {
+          if (app.fileId) await deleteUploadedFile(app.fileId);
+          meta.apps = meta.apps.filter(a => a.id !== app.id);
+          saveMeta();
           renderFilters();
-          renderItems();
-          renderAdminProductsList();
+          renderApps();
+          renderOwnerAppsList();
         });
 
-        adminProductsList.appendChild(row);
+        ownerAppsList.appendChild(row);
       });
     }
 
-    const couponForm = document.getElementById("couponForm");
-    const cCode = document.getElementById("cCode");
-    const cPercent = document.getElementById("cPercent");
-    const adminCouponsList = document.getElementById("adminCouponsList");
+    // إدارة أكواد التفعيل
+    const activationCodeForm = document.getElementById("activationCodeForm");
+    const newCodeValue = document.getElementById("newCodeValue");
+    const newCodeNote = document.getElementById("newCodeNote");
+    const ownerCodesList = document.getElementById("ownerCodesList");
 
-    couponForm.addEventListener("submit", e => {
+    activationCodeForm.addEventListener("submit", e => {
       e.preventDefault();
-      const code = cCode.value.trim().toUpperCase();
-      const percent = Number(cPercent.value);
-      if (!code || Number.isNaN(percent) || percent < 1 || percent > 90) return;
+      const code = newCodeValue.value.trim().toUpperCase();
+      const note = newCodeNote.value.trim() || "كود تفعيل";
+      if (!code) return;
 
-      const existsIndex = state.coupons.findIndex(c => c.code.toUpperCase() === code);
-      if (existsIndex >= 0) {
-        state.coupons[existsIndex].percent = percent;
-        state.coupons[existsIndex].active = true;
+      const idx = meta.activationCodes.findIndex(c => c.code.toUpperCase() === code);
+      if (idx >= 0) {
+        meta.activationCodes[idx].note = note;
+        meta.activationCodes[idx].active = true;
       } else {
-        state.coupons.push({ code, percent, active: true });
+        meta.activationCodes.push({ code, note, active: true });
       }
 
-      saveState();
-      couponForm.reset();
-      renderAdminCouponsList();
+      saveMeta();
+      activationCodeForm.reset();
+      renderOwnerCodesList();
+      renderHeaderAndUserState();
+      renderApps();
     });
 
-    function renderAdminCouponsList() {
-      adminCouponsList.innerHTML = "";
-      if (!state.coupons.length) {
-        adminCouponsList.innerHTML = `<div class="list-item">لا توجد أكواد خصم مضافة.</div>`;
+    function renderOwnerCodesList() {
+      ownerCodesList.innerHTML = "";
+      if (!meta.activationCodes.length) {
+        ownerCodesList.innerHTML = `<div class="list-item">لا توجد أكواد تفعيل مضافة.</div>`;
         return;
       }
 
-      state.coupons.forEach((c, idx) => {
+      meta.activationCodes.forEach((item, idx) => {
         const row = document.createElement("div");
         row.className = "list-item";
         row.innerHTML = `
           <div>
-            <strong>${c.code}</strong> — خصم <span>${c.percent}%</span> (${c.active ? "مفعل" : "متوقف"})
+            <strong>${item.code}</strong> — <span>${item.note || ""}</span> (${item.active ? "مفعل" : "متوقف"})
           </div>
           <div class="item-actions">
-            <button class="mini-btn btn-secondary" type="button">${c.active ? "تعطيل" : "تفعيل"}</button>
+            <button class="mini-btn btn-secondary" type="button">${item.active ? "تعطيل" : "تفعيل"}</button>
             <button class="mini-btn btn-danger" type="button">حذف</button>
           </div>
         `;
         const [toggleBtn, delBtn] = row.querySelectorAll("button");
+
         toggleBtn.addEventListener("click", () => {
-          state.coupons[idx].active = !state.coupons[idx].active;
-          if (appliedCoupon && appliedCoupon.code === c.code && !state.coupons[idx].active) {
-            appliedCoupon = null;
-            couponStatus.textContent = "";
-            renderItems();
-          }
-          saveState();
-          renderAdminCouponsList();
+          meta.activationCodes[idx].active = !meta.activationCodes[idx].active;
+          saveMeta();
+          renderOwnerCodesList();
+          renderHeaderAndUserState();
+          renderApps();
         });
+
         delBtn.addEventListener("click", () => {
-          if (appliedCoupon && appliedCoupon.code === c.code) {
-            appliedCoupon = null;
-            couponStatus.textContent = "";
-            renderItems();
-          }
-          state.coupons.splice(idx, 1);
-          saveState();
-          renderAdminCouponsList();
+          meta.activationCodes.splice(idx, 1);
+          saveMeta();
+          renderOwnerCodesList();
+          renderHeaderAndUserState();
+          renderApps();
         });
-        adminCouponsList.appendChild(row);
+
+        ownerCodesList.appendChild(row);
       });
     }
 
-    const bMessage = document.getElementById("bMessage");
-    const bActive = document.getElementById("bActive");
-    const saveBroadcastBtn = document.getElementById("saveBroadcastBtn");
-    const clearBroadcastBtn = document.getElementById("clearBroadcastBtn");
+    // إعدادات المتجر
+    const setStoreTitle = document.getElementById("setStoreTitle");
+    const setStoreSubtitle = document.getElementById("setStoreSubtitle");
+    const setOwnerPin = document.getElementById("setOwnerPin");
+    const saveStoreSettingsBtn = document.getElementById("saveStoreSettingsBtn");
+    const resetStoreBtn = document.getElementById("resetStoreBtn");
 
-    saveBroadcastBtn.addEventListener("click", () => {
-      state.broadcast.text = bMessage.value.trim();
-      state.broadcast.active = bActive.checked;
-      saveState();
-      renderBroadcastAndHeader();
+    saveStoreSettingsBtn.addEventListener("click", () => {
+      meta.storeTitle = setStoreTitle.value.trim() || DEFAULT_META.storeTitle;
+      meta.storeSubtitle = setStoreSubtitle.value.trim() || DEFAULT_META.storeSubtitle;
+      meta.ownerPin = setOwnerPin.value.trim() || DEFAULT_META.ownerPin;
+      saveMeta();
+      renderHeaderAndUserState();
+      alert("تم حفظ إعدادات المتجر.");
     });
 
-    clearBroadcastBtn.addEventListener("click", () => {
-      state.broadcast.active = false;
-      bActive.checked = false;
-      saveState();
-      renderBroadcastAndHeader();
-    });
-
-    const sWhatsapp = document.getElementById("sWhatsapp");
-    const sPin = document.getElementById("sPin");
-    const sTitle = document.getElementById("sTitle");
-    const sSubtitle = document.getElementById("sSubtitle");
-    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
-    const resetDefaultBtn = document.getElementById("resetDefaultBtn");
-
-    saveSettingsBtn.addEventListener("click", () => {
-      state.whatsappNumber = sWhatsapp.value.trim() || DEFAULT_STATE.whatsappNumber;
-      state.adminPin = sPin.value.trim() || DEFAULT_STATE.adminPin;
-      state.storeTitle = sTitle.value.trim() || DEFAULT_STATE.storeTitle;
-      state.storeSubtitle = sSubtitle.value.trim() || DEFAULT_STATE.storeSubtitle;
-      saveState();
-      renderBroadcastAndHeader();
-      alert("تم حفظ الإعدادات.");
-    });
-
-    resetDefaultBtn.addEventListener("click", () => {
-      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
-      appliedCoupon = null;
-      couponStatus.textContent = "";
-      saveState();
-      populateAdminForms();
-      renderBroadcastAndHeader();
+    resetStoreBtn.addEventListener("click", () => {
+      meta = JSON.parse(JSON.stringify(DEFAULT_META));
+      saveMeta();
+      saveSession(null);
+      populateOwnerPanel();
+      renderHeaderAndUserState();
       renderFilters();
-      renderItems();
+      renderApps();
     });
 
-    function populateAdminForms() {
-      renderAdminProductsList();
-      renderAdminCouponsList();
-      bMessage.value = state.broadcast.text || "";
-      bActive.checked = Boolean(state.broadcast.active);
-      sWhatsapp.value = state.whatsappNumber;
-      sPin.value = state.adminPin;
-      sTitle.value = state.storeTitle;
-      sSubtitle.value = state.storeSubtitle;
+    function populateOwnerPanel() {
+      renderOwnerAppsList();
+      renderOwnerCodesList();
+      setStoreTitle.value = meta.storeTitle;
+      setStoreSubtitle.value = meta.storeSubtitle;
+      setOwnerPin.value = meta.ownerPin;
     }
 
     closeCenterBtn.addEventListener("click", () => centerFloatingBox.classList.add("hidden"));
-    closeBroadcastBtn.addEventListener("click", () => broadcastBar.classList.add("hidden"));
-    openAdminBtn.addEventListener("click", openAdminModal);
-    applyCouponBtn.addEventListener("click", applyCouponCode);
-    couponInput.addEventListener("keydown", e => {
-      if (e.key === "Enter") applyCouponCode();
-    });
+    openLoginBtn.addEventListener("click", openUserLoginModal);
+    openOwnerBtn.addEventListener("click", openOwnerModal);
 
-    searchEl.addEventListener("input", e => {
+    searchInput.addEventListener("input", e => {
       searchQuery = e.target.value;
-      renderItems();
+      renderApps();
     });
 
-    closeModalBtn.addEventListener("click", () => modalEl.classList.remove("open"));
-    modalEl.addEventListener("click", e => {
-      if (e.target === modalEl) modalEl.classList.remove("open");
-    });
-
-    renderBroadcastAndHeader();
+    renderHeaderAndUserState();
     renderFilters();
-    renderItems();
+    renderApps();
   </script>
 </body>
 </html>
