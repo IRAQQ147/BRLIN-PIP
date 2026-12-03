@@ -15,46 +15,55 @@
       min-height: 100vh;
       background: linear-gradient(135deg, #0b1320, #17253b, #0d5c56);
       color: #f8fafc;
-      padding: 0 14px 40px;
-    }
-
-    .top-credit-bar {
-      background: rgba(15, 23, 42, 0.88);
-      border-bottom: 1px solid rgba(94, 234, 212, 0.28);
-      padding: 10px 16px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: #5eead4;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .top-credit-inner {
-      max-width: 1050px;
-      width: 100%;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .close-banner-btn {
-      background: rgba(255, 255, 255, 0.1);
-      color: #e2e8f0;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 0.82rem;
-      cursor: pointer;
+      padding: 20px 14px 40px;
     }
 
     .container {
       max-width: 1050px;
       margin: 0 auto;
+    }
+
+    /* شريط متحرك في وسط الشاشة */
+    .center-marquee-wrapper {
+      max-width: 720px;
+      margin: 0 auto 20px;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      border-radius: 16px;
+      padding: 11px 14px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    .center-marquee-track {
+      display: flex;
+      width: max-content;
+      animation: moveSmooth 14s linear infinite;
+    }
+
+    .center-marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    .center-marquee-text {
+      white-space: nowrap;
+      padding-inline: 28px;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #5eead4;
+      letter-spacing: 0.2px;
+    }
+
+    @keyframes moveSmooth {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(50%);
+      }
     }
 
     .header {
@@ -296,14 +305,14 @@
   </style>
 </head>
 <body>
-  <div id="topCreditBar" class="top-credit-bar">
-    <div class="top-credit-inner">
-      <span>تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
-      <button id="closeBannerBtn" class="close-banner-btn" type="button" aria-label="إخفاء الشريط">×</button>
-    </div>
-  </div>
-
   <div class="container">
+    <div class="center-marquee-wrapper" aria-label="حقوق التطوير">
+      <div class="center-marquee-track">
+        <span class="center-marquee-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
+        <span class="center-marquee-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
+      </div>
+    </div>
+
     <div class="header">
       <div class="brand">
         <h1>معرض المنتجات والبضائع</h1>
@@ -384,8 +393,6 @@
     let activeCategory = "الكل";
     let searchQuery = "";
 
-    const topCreditBar = document.getElementById("topCreditBar");
-    const closeBannerBtn = document.getElementById("closeBannerBtn");
     const filtersEl = document.getElementById("categoryFilters");
     const gridEl = document.getElementById("productsGrid");
     const emptyEl = document.getElementById("emptyState");
@@ -398,10 +405,6 @@
     const modalPrice = document.getElementById("modalPrice");
     const modalOrderBtn = document.getElementById("modalOrderBtn");
     const closeModalBtn = document.getElementById("closeModalBtn");
-
-    closeBannerBtn.addEventListener("click", () => {
-      topCreditBar.style.display = "none";
-    });
 
     function renderFilters() {
       filtersEl.innerHTML = "";
