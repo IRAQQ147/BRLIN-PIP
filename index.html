@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>معرض المنتجات والبضائع</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b1320, #17253b, #0d5c56);
+      color: #f8fafc;
+      padding: 20px 14px 40px;
+    }
+
+    .container {
+      max-width: 1050px;
+      margin: 0 auto;
+    }
+
+    .header {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand h1 {
+      margin: 0 0 6px;
+      font-size: 1.4rem;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .search-box {
+      flex: 1 1 240px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f8fafc;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: #14b8a6;
+      color: #042f2e;
+      border-color: #14b8a6;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .thumb {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: rgba(15, 23, 42, 0.65);
+      display: block;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .badge {
+      align-self: flex-start;
+      background: rgba(20, 184, 166, 0.2);
+      color: #5eead4;
+      border: 1px solid rgba(94, 234, 212, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      margin-bottom: 8px;
+    }
+
+    .title {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+    }
+
+    .desc {
+      margin: 0 0 12px;
+      font-size: 0.86rem;
+      color: #cbd5e1;
+      line-height: 1.45;
+      flex: 1;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-weight: 800;
+      font-size: 1rem;
+      color: #2dd4bf;
+    }
+
+    .stock {
+      font-size: 0.78rem;
+      color: #a7f3d0;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    button.btn {
+      flex: 1;
+      padding: 9px 10px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: #14b8a6;
+      color: #042f2e;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 36px 16px;
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 16px;
+      color: #cbd5e1;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 430px;
+      background: #0f172a;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .modal img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 12px;
+      margin-bottom: 12px;
+    }
+
+    .modal h2 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+    }
+
+    .modal p {
+      margin: 0 0 12px;
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.5;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <div class="brand">
+        <h1>معرض المنتجات والبضائع</h1>
+        <p>تصفح البضائع المتوفرة واطلب مباشرة عبر الرسائل.</p>
+      </div>
+    </div>
+
+    <div class="controls">
+      <input id="searchInput" class="search-box" type="search" placeholder="ابحث عن منتج..." />
+      <div id="categoryFilters" class="filters"></div>
+    </div>
+
+    <div id="productsGrid" class="grid"></div>
+    <div id="emptyState" class="empty" style="display: none;">لا توجد منتجات مطابقة لبحثك.</div>
+  </div>
+
+  <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <img id="modalImg" src="" alt="" />
+      <h2 id="modalTitle"></h2>
+      <p id="modalDesc"></p>
+      <p><strong id="modalPrice" class="price"></strong></p>
+      <div class="modal-actions">
+        <button id="modalOrderBtn" class="btn btn-primary" type="button">طلب المنتج</button>
+        <button id="closeModalBtn" class="btn btn-secondary" type="button">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // غيّر رقم الواتساب بالصيغة الدولية بدون أصفار بادئة أو علامة + (مثال: 964770000000)
+    const WHATSAPP_NUMBER = "9647700000000";
+
+    const products = [
+      {
+        id: 1,
+        name: "ساعة ذكية رياضية",
+        category: "إلكترونيات",
+        price: "35,000 د.ع",
+        stock: "متوفر",
+        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop",
+        description: "شاشة واضحة، مقاومة لرذاذ الماء، بطارية تدوم لعدة أيام مع تتبع يومي للنشاط."
+      },
+      {
+        id: 2,
+        name: "سماعة لاسلكية عالية النقاء",
+        category: "إلكترونيات",
+        price: "25,000 د.ع",
+        stock: "متوفر",
+        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop",
+        description: "صوت واضح ومريح للاستخدام اليومي والمكالمات مع علبة شحن مدمجة."
+      },
+      {
+        id: 3,
+        name: "حقيبة ظهر عملية",
+        category: "حقائب",
+        price: "22,000 د.ع",
+        stock: "كمية محدودة",
+        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop",
+        description: "خامة متينة متعددة الجيوب مناسبة للعمل والدراسة والسفر اليومي."
+      },
+      {
+        id: 4,
+        name: "نظارة شمسية كلاسيكية",
+        category: "إكسسوارات",
+        price: "18,000 د.ع",
+        stock: "متوفر",
+        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop",
+        description: "عدسات مريحة للعين مع إطار خفيف مناسب للاستخدام النهاري."
+      }
+    ];
+
+    const categories = ["الكل", ...new Set(products.map(p => p.category))];
+    let activeCategory = "الكل";
+    let searchQuery = "";
+
+    const filtersEl = document.getElementById("categoryFilters");
+    const gridEl = document.getElementById("productsGrid");
+    const emptyEl = document.getElementById("emptyState");
+    const searchEl = document.getElementById("searchInput");
+
+    const modalEl = document.getElementById("productModal");
+    const modalImg = document.getElementById("modalImg");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalDesc = document.getElementById("modalDesc");
+    const modalPrice = document.getElementById("modalPrice");
+    const modalOrderBtn = document.getElementById("modalOrderBtn");
+    const closeModalBtn = document.getElementById("closeModalBtn");
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderProducts();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function orderProduct(product) {
+      const msg = encodeURIComponent(`مرحباً، أريد طلب المنتج: ${product.name} (${product.price})`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+    }
+
+    function openModal(product) {
+      modalImg.src = product.image;
+      modalImg.alt = product.name;
+      modalTitle.textContent = product.name;
+      modalDesc.textContent = product.description;
+      modalPrice.textContent = product.price;
+      modalOrderBtn.onclick = () => orderProduct(product);
+      modalEl.classList.add("open");
+    }
+
+    function renderProducts() {
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = products.filter(p => {
+        const matchCat = activeCategory === "الكل" || p.category === activeCategory;
+        const matchText = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        return matchCat && matchText;
+      });
+
+      gridEl.innerHTML = "";
+      if (!filtered.length) {
+        emptyEl.style.display = "block";
+        return;
+      }
+
+      emptyEl.style.display = "none";
+      filtered.forEach(product => {
+        const card = document.createElement("article");
+        card.className = "card";
+        card.innerHTML = `
+          <img class="thumb" src="${product.image}" alt="${product.name}" loading="lazy" />
+          <div class="card-body">
+            <span class="badge">${product.category}</span>
+            <h2 class="title">${product.name}</h2>
+            <p class="desc">${product.description}</p>
+            <div class="price-row">
+              <span class="price">${product.price}</span>
+              <span class="stock">${product.stock}</span>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" type="button">طلب</button>
+              <button class="btn btn-secondary" type="button">التفاصيل</button>
+            </div>
+          </div>
+        `;
+        const [orderBtn, detailsBtn] = card.querySelectorAll("button");
+        orderBtn.addEventListener("click", () => orderProduct(product));
+        detailsBtn.addEventListener("click", () => openModal(product));
+        gridEl.appendChild(card);
+      });
+    }
+
+    searchEl.addEventListener("input", e => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    closeModalBtn.addEventListener("click", () => modalEl.classList.remove("open"));
+    modalEl.addEventListener("click", e => {
+      if (e.target === modalEl) modalEl.classList.remove("open");
+    });
+
+    renderFilters();
+    renderProducts();
+  </script>
+</body>
+</html>
