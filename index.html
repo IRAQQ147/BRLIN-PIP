@@ -23,46 +23,57 @@
       margin: 0 auto;
     }
 
-    /* شريط متحرك في وسط الشاشة */
-    .center-marquee-wrapper {
-      max-width: 720px;
-      margin: 0 auto 20px;
-      background: rgba(15, 23, 42, 0.78);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(94, 234, 212, 0.35);
-      border-radius: 16px;
-      padding: 11px 14px;
-      overflow: hidden;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
-      position: relative;
-    }
-
-    .center-marquee-track {
+    /* عبارة متحركة في وسط الشاشة */
+    .center-floating-box {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(94, 234, 212, 0.55);
+      border-radius: 18px;
+      padding: 14px 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
       display: flex;
-      width: max-content;
-      animation: moveSmooth 14s linear infinite;
+      align-items: center;
+      gap: 12px;
+      max-width: 92vw;
+      animation: centerFloatMotion 4.5s ease-in-out infinite;
     }
 
-    .center-marquee-track:hover {
-      animation-play-state: paused;
+    .center-floating-box.hidden {
+      display: none;
     }
 
-    .center-marquee-text {
-      white-space: nowrap;
-      padding-inline: 28px;
-      font-size: 0.96rem;
+    .center-floating-text {
+      font-size: 1rem;
       font-weight: 700;
       color: #5eead4;
-      letter-spacing: 0.2px;
+      white-space: nowrap;
     }
 
-    @keyframes moveSmooth {
+    .close-center-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 2px 8px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    @keyframes centerFloatMotion {
       0% {
-        transform: translateX(0%);
+        transform: translate(calc(-50% - 26px), -50%);
+      }
+      50% {
+        transform: translate(calc(-50% + 26px), calc(-50% - 6px));
       }
       100% {
-        transform: translateX(50%);
+        transform: translate(calc(-50% - 26px), -50%);
       }
     }
 
@@ -241,17 +252,6 @@
       color: #cbd5e1;
     }
 
-    .footer-credit {
-      margin-top: 28px;
-      text-align: center;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(255, 255, 255, 0.07);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-      font-size: 0.9rem;
-    }
-
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -305,14 +305,12 @@
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="center-marquee-wrapper" aria-label="حقوق التطوير">
-      <div class="center-marquee-track">
-        <span class="center-marquee-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
-        <span class="center-marquee-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
-      </div>
-    </div>
+  <div id="centerFloatingBox" class="center-floating-box" role="status" aria-live="polite">
+    <span class="center-floating-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
+    <button id="closeCenterBtn" class="close-center-btn" type="button" aria-label="إغلاق">×</button>
+  </div>
 
+  <div class="container">
     <div class="header">
       <div class="brand">
         <h1>معرض المنتجات والبضائع</h1>
@@ -327,10 +325,6 @@
 
     <div id="productsGrid" class="grid"></div>
     <div id="emptyState" class="empty" style="display: none;">لا توجد منتجات مطابقة لبحثك.</div>
-
-    <footer class="footer-credit">
-      تم تطوير هذا الموقع بواسطة رواد عبدالله
-    </footer>
   </div>
 
   <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true">
@@ -393,6 +387,8 @@
     let activeCategory = "الكل";
     let searchQuery = "";
 
+    const centerFloatingBox = document.getElementById("centerFloatingBox");
+    const closeCenterBtn = document.getElementById("closeCenterBtn");
     const filtersEl = document.getElementById("categoryFilters");
     const gridEl = document.getElementById("productsGrid");
     const emptyEl = document.getElementById("emptyState");
@@ -405,6 +401,10 @@
     const modalPrice = document.getElementById("modalPrice");
     const modalOrderBtn = document.getElementById("modalOrderBtn");
     const closeModalBtn = document.getElementById("closeModalBtn");
+
+    closeCenterBtn.addEventListener("click", () => {
+      centerFloatingBox.classList.add("hidden");
+    });
 
     function renderFilters() {
       filtersEl.innerHTML = "";
