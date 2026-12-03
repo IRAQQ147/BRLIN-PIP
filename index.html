@@ -15,12 +15,42 @@
       min-height: 100vh;
       background: linear-gradient(135deg, #0b1320, #17253b, #0d5c56);
       color: #f8fafc;
-      padding: 20px 14px 40px;
+      padding: 20px 14px 50px;
     }
 
     .container {
-      max-width: 1050px;
+      max-width: 1080px;
       margin: 0 auto;
+    }
+
+    /* الإذاعة داخل الموقع */
+    .broadcast-bar {
+      background: linear-gradient(90deg, rgba(20, 184, 166, 0.24), rgba(14, 165, 233, 0.22));
+      border: 1px solid rgba(94, 234, 212, 0.45);
+      border-radius: 14px;
+      padding: 10px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ecfeff;
+    }
+
+    .broadcast-bar.hidden {
+      display: none;
+    }
+
+    .broadcast-tag {
+      background: #14b8a6;
+      color: #042f2e;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      white-space: nowrap;
     }
 
     /* عبارة متحركة في وسط الشاشة */
@@ -101,6 +131,30 @@
       margin: 0;
       font-size: 0.92rem;
       color: #cbd5e1;
+    }
+
+    .coupon-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .coupon-input {
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(15, 23, 42, 0.75);
+      color: #fff;
+      font-size: 0.88rem;
+      width: 155px;
+      outline: none;
+    }
+
+    .coupon-status {
+      font-size: 0.82rem;
+      color: #5eead4;
+      font-weight: 600;
     }
 
     .controls {
@@ -206,12 +260,20 @@
       align-items: center;
       justify-content: space-between;
       margin-bottom: 12px;
+      gap: 6px;
     }
 
     .price {
       font-weight: 800;
       font-size: 1rem;
       color: #2dd4bf;
+    }
+
+    .old-price {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-decoration: line-through;
+      margin-right: 6px;
     }
 
     .stock {
@@ -244,6 +306,12 @@
       color: #fff;
     }
 
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.22);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+    }
+
     .empty {
       text-align: center;
       padding: 36px 16px;
@@ -252,15 +320,32 @@
       color: #cbd5e1;
     }
 
+    .owner-footer {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    /* النوافذ المنبثقة */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.78);
+      background: rgba(2, 6, 23, 0.82);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
       z-index: 50;
+      overflow-y: auto;
     }
 
     .modal-backdrop.open {
@@ -269,12 +354,18 @@
 
     .modal {
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
       background: #0f172a;
       border: 1px solid rgba(255, 255, 255, 0.2);
       border-radius: 20px;
       padding: 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal.admin-modal {
+      max-width: 780px;
     }
 
     .modal img {
@@ -286,7 +377,7 @@
     }
 
     .modal h2 {
-      margin: 0 0 8px;
+      margin: 0 0 10px;
       font-size: 1.2rem;
     }
 
@@ -301,10 +392,110 @@
       display: flex;
       gap: 10px;
       margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* تبويبات وعناصر لوحة المالك */
+    .admin-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+      padding-bottom: 10px;
+    }
+
+    .admin-tab {
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .admin-tab.active {
+      background: #14b8a6;
+      color: #042f2e;
+      border-color: #14b8a6;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-bottom: 4px;
+    }
+
+    .field-input, .field-textarea, .field-select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.85);
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .field-textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .list-box {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .list-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 10px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.88rem;
+    }
+
+    .item-actions {
+      display: flex;
+      gap: 6px;
+    }
+
+    .mini-btn {
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
     }
   </style>
 </head>
 <body>
+  <div id="broadcastBar" class="broadcast-bar hidden" role="region" aria-label="إذاعة الموقع">
+    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+      <span class="broadcast-tag">إذاعة</span>
+      <span id="broadcastText"></span>
+    </div>
+    <button id="closeBroadcastBtn" class="close-center-btn" type="button" aria-label="إخفاء الإذاعة">×</button>
+  </div>
+
   <div id="centerFloatingBox" class="center-floating-box" role="status" aria-live="polite">
     <span class="center-floating-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
     <button id="closeCenterBtn" class="close-center-btn" type="button" aria-label="إغلاق">×</button>
@@ -313,8 +504,13 @@
   <div class="container">
     <div class="header">
       <div class="brand">
-        <h1>معرض المنتجات والبضائع</h1>
-        <p>تصفح البضائع المتوفرة واطلب مباشرة عبر الرسائل.</p>
+        <h1 id="storeTitleDisplay">معرض المنتجات والبضائع</h1>
+        <p id="storeSubtitleDisplay">تصفح البضائع المتوفرة واطلب مباشرة عبر الرسائل.</p>
+      </div>
+      <div class="coupon-bar">
+        <input id="couponInput" class="coupon-input" type="text" placeholder="كود الخصم..." />
+        <button id="applyCouponBtn" class="filter-btn active" type="button">تطبيق</button>
+        <span id="couponStatus" class="coupon-status"></span>
       </div>
     </div>
 
@@ -325,8 +521,14 @@
 
     <div id="productsGrid" class="grid"></div>
     <div id="emptyState" class="empty" style="display: none;">لا توجد منتجات مطابقة لبحثك.</div>
+
+    <footer class="owner-footer">
+      <span>إدارة المتجر والبضائع</span>
+      <button id="openAdminBtn" class="filter-btn" type="button">لوحة تحكم المالك</button>
+    </footer>
   </div>
 
+  <!-- نافذة تفاصيل المنتج -->
   <div id="productModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal">
       <img id="modalImg" src="" alt="" />
@@ -340,55 +542,270 @@
     </div>
   </div>
 
+  <!-- نافذة دخول ولوحة تحكم المالك -->
+  <div id="adminModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal admin-modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h2 style="margin:0;">وحدة تحكم المالك</h2>
+        <button id="closeAdminBtn" class="close-center-btn" type="button">×</button>
+      </div>
+
+      <!-- شاشة رمز الدخول -->
+      <div id="adminLoginBox">
+        <p>أدخل رمز المالك للوصول إلى إدارة المنتجات، أكواد الخصم، والإذاعة الداخلية.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input id="adminPinInput" class="field-input" style="max-width:220px;" type="password" placeholder="رمز الدخول (الافتراضي 1234)" />
+          <button id="adminLoginBtn" class="btn btn-primary" style="max-width:140px;" type="button">دخول</button>
+        </div>
+        <p id="adminLoginError" style="color:#fca5a5;margin-top:8px;display:none;">الرمز غير صحيح.</p>
+      </div>
+
+      <!-- محتوى اللوحة بعد الدخول -->
+      <div id="adminPanelContent" style="display:none;">
+        <div class="admin-tabs">
+          <button class="admin-tab active" data-tab="tabProducts" type="button">المنتجات والعرض</button>
+          <button class="admin-tab" data-tab="tabCoupons" type="button">أكواد الخصم</button>
+          <button class="admin-tab" data-tab="tabBroadcast" type="button">الإذاعة داخل الموقع</button>
+          <button class="admin-tab" data-tab="tabSettings" type="button">الإعدادات والنسخ</button>
+        </div>
+
+        <!-- تبويب المنتجات -->
+        <div id="tabProducts" class="admin-tab-panel">
+          <form id="productForm">
+            <input type="hidden" id="editProductId" />
+            <div class="form-grid">
+              <div>
+                <label class="field-label">اسم المنتج</label>
+                <input id="pName" class="field-input" type="text" required placeholder="مثال: ساعة ذكية" />
+              </div>
+              <div>
+                <label class="field-label">القسم</label>
+                <input id="pCategory" class="field-input" type="text" required placeholder="مثال: إلكترونيات" />
+              </div>
+              <div>
+                <label class="field-label">السعر (رقم أو نص)</label>
+                <input id="pPrice" class="field-input" type="text" required placeholder="مثال: 35,000 د.ع" />
+              </div>
+              <div>
+                <label class="field-label">حالة التوفر</label>
+                <input id="pStock" class="field-input" type="text" value="متوفر" placeholder="متوفر / كمية محدودة" />
+              </div>
+              <div>
+                <label class="field-label">حالة العرض في الموقع</label>
+                <select id="pVisible" class="field-select">
+                  <option value="true">معروض للزوار</option>
+                  <option value="false">مخفي مؤقتاً</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label">رابط الصورة (URL)</label>
+                <input id="pImage" class="field-input" type="url" placeholder="https://..." />
+              </div>
+            </div>
+            <div>
+              <label class="field-label">وصف المنتج</label>
+              <textarea id="pDesc" class="field-textarea" placeholder="اكتب وصفاً مختصراً للمنتج..."></textarea>
+            </div>
+            <div class="modal-actions">
+              <button id="saveProductBtn" class="btn btn-primary" type="submit">إضافة المنتج</button>
+              <button id="cancelEditProductBtn" class="btn btn-secondary" type="button" style="display:none;">إلغاء التعديل</button>
+            </div>
+          </form>
+
+          <div id="adminProductsList" class="list-box"></div>
+        </div>
+
+        <!-- تبويب أكواد الخصم -->
+        <div id="tabCoupons" class="admin-tab-panel" style="display:none;">
+          <form id="couponForm">
+            <div class="form-grid">
+              <div>
+                <label class="field-label">كود الخصم</label>
+                <input id="cCode" class="field-input" type="text" required placeholder="مثال: SALE10" />
+              </div>
+              <div>
+                <label class="field-label">نسبة الخصم (%)</label>
+                <input id="cPercent" class="field-input" type="number" min="1" max="90" required placeholder="10" />
+              </div>
+            </div>
+            <button class="btn btn-primary" type="submit">إضافة كود الخصم</button>
+          </form>
+          <div id="adminCouponsList" class="list-box"></div>
+        </div>
+
+        <!-- تبويب الإذاعة داخل الموقع -->
+        <div id="tabBroadcast" class="admin-tab-panel" style="display:none;">
+          <label class="field-label">نص الإذاعة داخل الموقع</label>
+          <textarea id="bMessage" class="field-textarea" placeholder="اكتب رسالتك أو إعلانك العاجل للزوار..."></textarea>
+          <div style="margin-top:8px;">
+            <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.88rem;cursor:pointer;">
+              <input id="bActive" type="checkbox" />
+              <span>تفعيل عرض الإذاعة للزوار في أعلى الموقع</span>
+            </label>
+          </div>
+          <div class="modal-actions">
+            <button id="saveBroadcastBtn" class="btn btn-primary" type="button">نشر الإذاعة</button>
+            <button id="clearBroadcastBtn" class="btn btn-secondary" type="button">إخفاء الإذاعة</button>
+          </div>
+        </div>
+
+        <!-- تبويب الإعدادات والنسخ -->
+        <div id="tabSettings" class="admin-tab-panel" style="display:none;">
+          <div class="form-grid">
+            <div>
+              <label class="field-label">رقم الواتساب (بصيغة دولية بدون +)</label>
+              <input id="sWhatsapp" class="field-input" type="text" />
+            </div>
+            <div>
+              <label class="field-label">رمز دخول لوحة المالك</label>
+              <input id="sPin" class="field-input" type="text" />
+            </div>
+            <div>
+              <label class="field-label">عنوان المتجر</label>
+              <input id="sTitle" class="field-input" type="text" />
+            </div>
+            <div>
+              <label class="field-label">وصف المتجر</label>
+              <input id="sSubtitle" class="field-input" type="text" />
+            </div>
+          </div>
+          <div class="modal-actions">
+            <button id="saveSettingsBtn" class="btn btn-primary" type="button">حفظ الإعدادات</button>
+            <button id="resetDefaultBtn" class="btn btn-danger" type="button">استعادة البيانات الافتراضية</button>
+          </div>
+          <div style="margin-top:14px;">
+            <label class="field-label">نسخة JSON للبيانات الحالية (للاحتفاظ بها أو نقلها)</label>
+            <textarea id="exportJsonBox" class="field-textarea" readonly style="min-height:110px;font-size:0.78rem;"></textarea>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <script>
-    // غيّر رقم الواتساب بالصيغة الدولية بدون أصفار بادئة أو علامة + (مثال: 9647700000000)
-    const WHATSAPP_NUMBER = "9647700000000";
+    const STORAGE_KEY = "BRLIN_PIP_STORE_STATE_V1";
 
-    const products = [
-      {
-        id: 1,
-        name: "ساعة ذكية رياضية",
-        category: "إلكترونيات",
-        price: "35,000 د.ع",
-        stock: "متوفر",
-        image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop",
-        description: "شاشة واضحة، مقاومة لرذاذ الماء، بطارية تدوم لعدة أيام مع تتبع يومي للنشاط."
+    const DEFAULT_STATE = {
+      whatsappNumber: "9647700000000",
+      adminPin: "1234",
+      storeTitle: "معرض المنتجات والبضائع",
+      storeSubtitle: "تصفح البضائع المتوفرة واطلب مباشرة عبر الرسائل.",
+      broadcast: {
+        active: false,
+        text: "أهلاً بكم في المتجر، تتوفر عروض وتخفيضات لفترة محدودة."
       },
-      {
-        id: 2,
-        name: "سماعة لاسلكية عالية النقاء",
-        category: "إلكترونيات",
-        price: "25,000 د.ع",
-        stock: "متوفر",
-        image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop",
-        description: "صوت واضح ومريح للاستخدام اليومي والمكالمات مع علبة شحن مدمجة."
-      },
-      {
-        id: 3,
-        name: "حقيبة ظهر عملية",
-        category: "حقائب",
-        price: "22,000 د.ع",
-        stock: "كمية محدودة",
-        image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop",
-        description: "خامة متينة متعددة الجيوب مناسبة للعمل والدراسة والسفر اليومي."
-      },
-      {
-        id: 4,
-        name: "نظارة شمسية كلاسيكية",
-        category: "إكسسوارات",
-        price: "18,000 د.ع",
-        stock: "متوفر",
-        image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop",
-        description: "عدسات مريحة للعين مع إطار خفيف مناسب للاستخدام النهاري."
+      coupons: [
+        { code: "RAWAD10", percent: 10, active: true }
+      ],
+      products: [
+        {
+          id: 1,
+          name: "ساعة ذكية رياضية",
+          category: "إلكترونيات",
+          price: "35,000 د.ع",
+          stock: "متوفر",
+          visible: true,
+          image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop",
+          description: "شاشة واضحة، مقاومة لرذاذ الماء، بطارية تدوم لعدة أيام مع تتبع يومي للنشاط."
+        },
+        {
+          id: 2,
+          name: "سماعة لاسلكية عالية النقاء",
+          category: "إلكترونيات",
+          price: "25,000 د.ع",
+          stock: "متوفر",
+          visible: true,
+          image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600&auto=format&fit=crop",
+          description: "صوت واضح ومريح للاستخدام اليومي والمكالمات مع علبة شحن مدمجة."
+        },
+        {
+          id: 3,
+          name: "حقيبة ظهر عملية",
+          category: "حقائب",
+          price: "22,000 د.ع",
+          stock: "كمية محدودة",
+          visible: true,
+          image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=600&auto=format&fit=crop",
+          description: "خامة متينة متعددة الجيوب مناسبة للعمل والدراسة والسفر اليومي."
+        },
+        {
+          id: 4,
+          name: "نظارة شمسية كلاسيكية",
+          category: "إكسسوارات",
+          price: "18,000 د.ع",
+          stock: "متوفر",
+          visible: true,
+          image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&auto=format&fit=crop",
+          description: "عدسات مريحة للعين مع إطار خفيف مناسب للاستخدام النهاري."
+        }
+      ]
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        const parsed = JSON.parse(raw);
+        return {
+          ...JSON.parse(JSON.stringify(DEFAULT_STATE)),
+          ...parsed,
+          broadcast: { ...DEFAULT_STATE.broadcast, ...(parsed.broadcast || {}) },
+          coupons: Array.isArray(parsed.coupons) ? parsed.coupons : [...DEFAULT_STATE.coupons],
+          products: Array.isArray(parsed.products) ? parsed.products : [...DEFAULT_STATE.products]
+        };
+      } catch {
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
       }
-    ];
+    }
 
-    const categories = ["الكل", ...new Set(products.map(p => p.category))];
+    let state = loadState();
     let activeCategory = "الكل";
     let searchQuery = "";
+    let appliedCoupon = null;
 
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      refreshExportBox();
+    }
+
+    function parseNumericPrice(priceStr) {
+      const cleaned = String(priceStr || "").replace(/[^0-9.]/g, "");
+      const num = parseFloat(cleaned);
+      return Number.isNaN(num) ? null : num;
+    }
+
+    function getCurrencySuffix(priceStr) {
+      return String(priceStr || "").replace(/[0-9.,\s]/g, "").trim();
+    }
+
+    function formatPriceWithCoupon(priceStr) {
+      if (!appliedCoupon) return { display: priceStr, hasDiscount: false, finalText: priceStr };
+      const num = parseNumericPrice(priceStr);
+      if (num === null) {
+        const text = `${priceStr} (خصم ${appliedCoupon.percent}%)`;
+        return { display: text, hasDiscount: true, finalText: text };
+      }
+      const discounted = Math.round(num * (1 - appliedCoupon.percent / 100));
+      const suffix = getCurrencySuffix(priceStr);
+      const formattedNew = `${discounted.toLocaleString("en-US")}${suffix ? " " + suffix : ""}`;
+      return {
+        display: `<span class="old-price">${priceStr}</span><span>${formattedNew}</span>`,
+        hasDiscount: true,
+        finalText: `${formattedNew} بعد خصم ${appliedCoupon.percent}% بكود ${appliedCoupon.code}`
+      };
+    }
+
+    // عناصر الواجهة
+    const broadcastBar = document.getElementById("broadcastBar");
+    const broadcastText = document.getElementById("broadcastText");
+    const closeBroadcastBtn = document.getElementById("closeBroadcastBtn");
     const centerFloatingBox = document.getElementById("centerFloatingBox");
     const closeCenterBtn = document.getElementById("closeCenterBtn");
+    const storeTitleDisplay = document.getElementById("storeTitleDisplay");
+    const storeSubtitleDisplay = document.getElementById("storeSubtitleDisplay");
+    const couponInput = document.getElementById("couponInput");
+    const applyCouponBtn = document.getElementById("applyCouponBtn");
+    const couponStatus = document.getElementById("couponStatus");
     const filtersEl = document.getElementById("categoryFilters");
     const gridEl = document.getElementById("productsGrid");
     const emptyEl = document.getElementById("emptyState");
@@ -402,11 +819,24 @@
     const modalOrderBtn = document.getElementById("modalOrderBtn");
     const closeModalBtn = document.getElementById("closeModalBtn");
 
-    closeCenterBtn.addEventListener("click", () => {
-      centerFloatingBox.classList.add("hidden");
-    });
+    function renderBroadcastAndHeader() {
+      storeTitleDisplay.textContent = state.storeTitle || DEFAULT_STATE.storeTitle;
+      storeSubtitleDisplay.textContent = state.storeSubtitle || DEFAULT_STATE.storeSubtitle;
+      document.title = state.storeTitle || DEFAULT_STATE.storeTitle;
+
+      if (state.broadcast.active && state.broadcast.text.trim()) {
+        broadcastText.textContent = state.broadcast.text.trim();
+        broadcastBar.classList.remove("hidden");
+      } else {
+        broadcastBar.classList.add("hidden");
+      }
+    }
 
     function renderFilters() {
+      const visibleProducts = state.products.filter(p => p.visible !== false);
+      const categories = ["الكل", ...new Set(visibleProducts.map(p => p.category).filter(Boolean))];
+      if (!categories.includes(activeCategory)) activeCategory = "الكل";
+
       filtersEl.innerHTML = "";
       categories.forEach(cat => {
         const btn = document.createElement("button");
@@ -423,25 +853,32 @@
     }
 
     function orderProduct(product) {
-      const msg = encodeURIComponent(`مرحباً، أريد طلب المنتج: ${product.name} (${product.price})`);
-      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+      const priceInfo = formatPriceWithCoupon(product.price);
+      const msg = encodeURIComponent(`مرحباً، أريد طلب المنتج: ${product.name} (${priceInfo.finalText})`);
+      window.open(`https://wa.me/${state.whatsappNumber}?text=${msg}`, "_blank", "noopener");
     }
 
     function openModal(product) {
-      modalImg.src = product.image;
+      const priceInfo = formatPriceWithCoupon(product.price);
+      modalImg.src = product.image || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop";
       modalImg.alt = product.name;
       modalTitle.textContent = product.name;
-      modalDesc.textContent = product.description;
-      modalPrice.textContent = product.price;
+      modalDesc.textContent = product.description || "";
+      modalPrice.innerHTML = priceInfo.display;
       modalOrderBtn.onclick = () => orderProduct(product);
       modalEl.classList.add("open");
     }
 
     function renderProducts() {
       const q = searchQuery.trim().toLowerCase();
-      const filtered = products.filter(p => {
+      const filtered = state.products.filter(p => {
+        if (p.visible === false) return false;
         const matchCat = activeCategory === "الكل" || p.category === activeCategory;
-        const matchText = !q || p.name.toLowerCase().includes(q) || p.description.toLowerCase().includes(q);
+        const matchText =
+          !q ||
+          String(p.name || "").toLowerCase().includes(q) ||
+          String(p.description || "").toLowerCase().includes(q) ||
+          String(p.category || "").toLowerCase().includes(q);
         return matchCat && matchText;
       });
 
@@ -453,17 +890,18 @@
 
       emptyEl.style.display = "none";
       filtered.forEach(product => {
+        const priceInfo = formatPriceWithCoupon(product.price);
         const card = document.createElement("article");
         card.className = "card";
         card.innerHTML = `
-          <img class="thumb" src="${product.image}" alt="${product.name}" loading="lazy" />
+          <img class="thumb" src="${product.image || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop"}" alt="${product.name}" loading="lazy" />
           <div class="card-body">
-            <span class="badge">${product.category}</span>
+            <span class="badge">${product.category || "عام"}</span>
             <h2 class="title">${product.name}</h2>
-            <p class="desc">${product.description}</p>
+            <p class="desc">${product.description || ""}</p>
             <div class="price-row">
-              <span class="price">${product.price}</span>
-              <span class="stock">${product.stock}</span>
+              <div class="price">${priceInfo.display}</div>
+              <span class="stock">${product.stock || ""}</span>
             </div>
             <div class="actions">
               <button class="btn btn-primary" type="button">طلب</button>
@@ -478,6 +916,342 @@
       });
     }
 
+    function applyCouponCode() {
+      const code = couponInput.value.trim().toUpperCase();
+      if (!code) {
+        appliedCoupon = null;
+        couponStatus.textContent = "";
+        renderProducts();
+        return;
+      }
+      const found = state.coupons.find(c => c.active && c.code.toUpperCase() === code);
+      if (found) {
+        appliedCoupon = found;
+        couponStatus.textContent = `تم تطبيق خصم ${found.percent}%`;
+        renderProducts();
+      } else {
+        appliedCoupon = null;
+        couponStatus.textContent = "كود غير صالح أو متوقف";
+        renderProducts();
+      }
+    }
+
+    // منطق لوحة تحكم المالك
+    const openAdminBtn = document.getElementById("openAdminBtn");
+    const adminModal = document.getElementById("adminModal");
+    const closeAdminBtn = document.getElementById("closeAdminBtn");
+    const adminLoginBox = document.getElementById("adminLoginBox");
+    const adminPanelContent = document.getElementById("adminPanelContent");
+    const adminPinInput = document.getElementById("adminPinInput");
+    const adminLoginBtn = document.getElementById("adminLoginBtn");
+    const adminLoginError = document.getElementById("adminLoginError");
+    const exportJsonBox = document.getElementById("exportJsonBox");
+
+    let isAdminUnlocked = false;
+
+    function refreshExportBox() {
+      if (exportJsonBox) {
+        exportJsonBox.value = JSON.stringify(state, null, 2);
+      }
+    }
+
+    function openAdminModal() {
+      adminModal.classList.add("open");
+      if (isAdminUnlocked) {
+        adminLoginBox.style.display = "none";
+        adminPanelContent.style.display = "block";
+        populateAdminForms();
+      } else {
+        adminLoginBox.style.display = "block";
+        adminPanelContent.style.display = "none";
+        adminPinInput.value = "";
+        adminLoginError.style.display = "none";
+      }
+    }
+
+    adminLoginBtn.addEventListener("click", () => {
+      if (adminPinInput.value.trim() === String(state.adminPin)) {
+        isAdminUnlocked = true;
+        adminLoginError.style.display = "none";
+        adminLoginBox.style.display = "none";
+        adminPanelContent.style.display = "block";
+        populateAdminForms();
+      } else {
+        adminLoginError.style.display = "block";
+      }
+    });
+
+    closeAdminBtn.addEventListener("click", () => adminModal.classList.remove("open"));
+    adminModal.addEventListener("click", e => {
+      if (e.target === adminModal) adminModal.classList.remove("open");
+    });
+
+    document.addEventListener("keydown", e => {
+      if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "a") {
+        e.preventDefault();
+        openAdminModal();
+      }
+    });
+
+    // التبويبات
+    document.querySelectorAll(".admin-tab").forEach(tabBtn => {
+      tabBtn.addEventListener("click", () => {
+        document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
+        tabBtn.classList.add("active");
+        const targetId = tabBtn.dataset.tab;
+        document.querySelectorAll(".admin-tab-panel").forEach(panel => {
+          panel.style.display = panel.id === targetId ? "block" : "none";
+        });
+      });
+    });
+
+    // إدارة المنتجات
+    const productForm = document.getElementById("productForm");
+    const editProductId = document.getElementById("editProductId");
+    const pName = document.getElementById("pName");
+    const pCategory = document.getElementById("pCategory");
+    const pPrice = document.getElementById("pPrice");
+    const pStock = document.getElementById("pStock");
+    const pVisible = document.getElementById("pVisible");
+    const pImage = document.getElementById("pImage");
+    const pDesc = document.getElementById("pDesc");
+    const saveProductBtn = document.getElementById("saveProductBtn");
+    const cancelEditProductBtn = document.getElementById("cancelEditProductBtn");
+    const adminProductsList = document.getElementById("adminProductsList");
+
+    function resetProductForm() {
+      editProductId.value = "";
+      productForm.reset();
+      pStock.value = "متوفر";
+      pVisible.value = "true";
+      saveProductBtn.textContent = "إضافة المنتج";
+      cancelEditProductBtn.style.display = "none";
+    }
+
+    cancelEditProductBtn.addEventListener("click", resetProductForm);
+
+    productForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const payload = {
+        name: pName.value.trim(),
+        category: pCategory.value.trim() || "عام",
+        price: pPrice.value.trim(),
+        stock: pStock.value.trim() || "متوفر",
+        visible: pVisible.value === "true",
+        image: pImage.value.trim() || "https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=600&auto=format&fit=crop",
+        description: pDesc.value.trim()
+      };
+
+      if (editProductId.value) {
+        const idNum = Number(editProductId.value);
+        state.products = state.products.map(item => item.id === idNum ? { ...item, ...payload } : item);
+      } else {
+        const nextId = state.products.reduce((max, item) => Math.max(max, Number(item.id) || 0), 0) + 1;
+        state.products.push({ id: nextId, ...payload });
+      }
+
+      saveState();
+      resetProductForm();
+      renderFilters();
+      renderProducts();
+      renderAdminProductsList();
+    });
+
+    function renderAdminProductsList() {
+      adminProductsList.innerHTML = "";
+      if (!state.products.length) {
+        adminProductsList.innerHTML = `<div class="list-item">لا توجد منتجات مضافة حالياً.</div>`;
+        return;
+      }
+
+      state.products.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        const statusText = item.visible === false ? "مخفي" : "معروض";
+        row.innerHTML = `
+          <div>
+            <strong>${item.name}</strong> — <span>${item.price}</span> (${item.category}) • <em>${statusText}</em>
+          </div>
+          <div class="item-actions">
+            <button class="mini-btn btn-secondary" type="button">${item.visible === false ? "إظهار" : "إخفاء"}</button>
+            <button class="mini-btn btn-primary" type="button">تعديل</button>
+            <button class="mini-btn btn-danger" type="button">حذف</button>
+          </div>
+        `;
+        const [toggleBtn, editBtn, delBtn] = row.querySelectorAll("button");
+
+        toggleBtn.addEventListener("click", () => {
+          item.visible = item.visible === false ? true : false;
+          saveState();
+          renderFilters();
+          renderProducts();
+          renderAdminProductsList();
+        });
+
+        editBtn.addEventListener("click", () => {
+          editProductId.value = item.id;
+          pName.value = item.name;
+          pCategory.value = item.category;
+          pPrice.value = item.price;
+          pStock.value = item.stock || "متوفر";
+          pVisible.value = item.visible === false ? "false" : "true";
+          pImage.value = item.image || "";
+          pDesc.value = item.description || "";
+          saveProductBtn.textContent = "حفظ التعديل";
+          cancelEditProductBtn.style.display = "inline-block";
+        });
+
+        delBtn.addEventListener("click", () => {
+          state.products = state.products.filter(p => p.id !== item.id);
+          saveState();
+          renderFilters();
+          renderProducts();
+          renderAdminProductsList();
+        });
+
+        adminProductsList.appendChild(row);
+      });
+    }
+
+    // إدارة أكواد الخصم
+    const couponForm = document.getElementById("couponForm");
+    const cCode = document.getElementById("cCode");
+    const cPercent = document.getElementById("cPercent");
+    const adminCouponsList = document.getElementById("adminCouponsList");
+
+    couponForm.addEventListener("submit", e => {
+      e.preventDefault();
+      const code = cCode.value.trim().toUpperCase();
+      const percent = Number(cPercent.value);
+      if (!code || Number.isNaN(percent) || percent < 1 || percent > 90) return;
+
+      const existsIndex = state.coupons.findIndex(c => c.code.toUpperCase() === code);
+      if (existsIndex >= 0) {
+        state.coupons[existsIndex].percent = percent;
+        state.coupons[existsIndex].active = true;
+      } else {
+        state.coupons.push({ code, percent, active: true });
+      }
+
+      saveState();
+      couponForm.reset();
+      renderAdminCouponsList();
+    });
+
+    function renderAdminCouponsList() {
+      adminCouponsList.innerHTML = "";
+      if (!state.coupons.length) {
+        adminCouponsList.innerHTML = `<div class="list-item">لا توجد أكواد خصم مضافة.</div>`;
+        return;
+      }
+
+      state.coupons.forEach((c, idx) => {
+        const row = document.createElement("div");
+        row.className = "list-item";
+        row.innerHTML = `
+          <div>
+            <strong>${c.code}</strong> — خصم <span>${c.percent}%</span> (${c.active ? "مفعل" : "متوقف"})
+          </div>
+          <div class="item-actions">
+            <button class="mini-btn btn-secondary" type="button">${c.active ? "تعطيل" : "تفعيل"}</button>
+            <button class="mini-btn btn-danger" type="button">حذف</button>
+          </div>
+        `;
+        const [toggleBtn, delBtn] = row.querySelectorAll("button");
+        toggleBtn.addEventListener("click", () => {
+          state.coupons[idx].active = !state.coupons[idx].active;
+          if (appliedCoupon && appliedCoupon.code === c.code && !state.coupons[idx].active) {
+            appliedCoupon = null;
+            couponStatus.textContent = "";
+            renderProducts();
+          }
+          saveState();
+          renderAdminCouponsList();
+        });
+        delBtn.addEventListener("click", () => {
+          if (appliedCoupon && appliedCoupon.code === c.code) {
+            appliedCoupon = null;
+            couponStatus.textContent = "";
+            renderProducts();
+          }
+          state.coupons.splice(idx, 1);
+          saveState();
+          renderAdminCouponsList();
+        });
+        adminCouponsList.appendChild(row);
+      });
+    }
+
+    // إدارة الإذاعة الداخلية
+    const bMessage = document.getElementById("bMessage");
+    const bActive = document.getElementById("bActive");
+    const saveBroadcastBtn = document.getElementById("saveBroadcastBtn");
+    const clearBroadcastBtn = document.getElementById("clearBroadcastBtn");
+
+    saveBroadcastBtn.addEventListener("click", () => {
+      state.broadcast.text = bMessage.value.trim();
+      state.broadcast.active = bActive.checked;
+      saveState();
+      renderBroadcastAndHeader();
+    });
+
+    clearBroadcastBtn.addEventListener("click", () => {
+      state.broadcast.active = false;
+      bActive.checked = false;
+      saveState();
+      renderBroadcastAndHeader();
+    });
+
+    // الإعدادات والنسخ الاحتياطي
+    const sWhatsapp = document.getElementById("sWhatsapp");
+    const sPin = document.getElementById("sPin");
+    const sTitle = document.getElementById("sTitle");
+    const sSubtitle = document.getElementById("sSubtitle");
+    const saveSettingsBtn = document.getElementById("saveSettingsBtn");
+    const resetDefaultBtn = document.getElementById("resetDefaultBtn");
+
+    saveSettingsBtn.addEventListener("click", () => {
+      state.whatsappNumber = sWhatsapp.value.trim() || DEFAULT_STATE.whatsappNumber;
+      state.adminPin = sPin.value.trim() || DEFAULT_STATE.adminPin;
+      state.storeTitle = sTitle.value.trim() || DEFAULT_STATE.storeTitle;
+      state.storeSubtitle = sSubtitle.value.trim() || DEFAULT_STATE.storeSubtitle;
+      saveState();
+      renderBroadcastAndHeader();
+      alert("تم حفظ الإعدادات.");
+    });
+
+    resetDefaultBtn.addEventListener("click", () => {
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      appliedCoupon = null;
+      couponStatus.textContent = "";
+      saveState();
+      populateAdminForms();
+      renderBroadcastAndHeader();
+      renderFilters();
+      renderProducts();
+    });
+
+    function populateAdminForms() {
+      renderAdminProductsList();
+      renderAdminCouponsList();
+      bMessage.value = state.broadcast.text || "";
+      bActive.checked = Boolean(state.broadcast.active);
+      sWhatsapp.value = state.whatsappNumber;
+      sPin.value = state.adminPin;
+      sTitle.value = state.storeTitle;
+      sSubtitle.value = state.storeSubtitle;
+      refreshExportBox();
+    }
+
+    // ربط الأحداث العامة
+    closeCenterBtn.addEventListener("click", () => centerFloatingBox.classList.add("hidden"));
+    closeBroadcastBtn.addEventListener("click", () => broadcastBar.classList.add("hidden"));
+    openAdminBtn.addEventListener("click", openAdminModal);
+    applyCouponBtn.addEventListener("click", applyCouponCode);
+    couponInput.addEventListener("keydown", e => {
+      if (e.key === "Enter") applyCouponCode();
+    });
+
     searchEl.addEventListener("input", e => {
       searchQuery = e.target.value;
       renderProducts();
@@ -488,6 +1262,7 @@
       if (e.target === modalEl) modalEl.classList.remove("open");
     });
 
+    renderBroadcastAndHeader();
     renderFilters();
     renderProducts();
   </script>
