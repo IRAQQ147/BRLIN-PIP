@@ -3,1296 +3,1111 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>متجر التطبيقات والحزم</title>
+  <title>مطعم المذاق الأصيل | المنيو ولوحة التحكم</title>
+  <!-- تحميل مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- خط القاهرة العربي العصري -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#fff8ed',
+              100: '#ffefd4',
+              500: '#f97316',
+              600: '#ea580c',
+              700: '#c2410c',
+              900: '#7c2d12',
+            }
+          }
+        }
+      }
+    };
+  </script>
   <style>
-    * {
-      box-sizing: border-box;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-    }
-
     body {
-      margin: 0;
-      min-height: 100vh;
-      background: linear-gradient(135deg, #060b16, #101e36, #0c4a6e);
-      color: #f8fafc;
-      padding: 20px 14px 55px;
+      font-family: 'Cairo', sans-serif;
     }
-
-    .container {
-      max-width: 1100px;
-      margin: 0 auto;
-    }
-
-    /* التوقيع المتحرك في وسط الشاشة */
-    .center-floating-box {
-      position: fixed;
-      top: 50%;
-      left: 50%;
-      z-index: 40;
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(56, 189, 248, 0.55);
-      border-radius: 18px;
-      padding: 14px 18px;
-      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      max-width: 92vw;
-      animation: centerFloatMotion 4.5s ease-in-out infinite;
-    }
-
-    .center-floating-box.hidden {
+    /* إخفاء شريط التمرير مع إبقاء التمرير سلساً للأقسام */
+    .no-scrollbar::-webkit-scrollbar {
       display: none;
     }
-
-    .center-floating-text {
-      font-size: 1rem;
-      font-weight: 700;
-      color: #38bdf8;
-      white-space: nowrap;
-    }
-
-    .close-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #f8fafc;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: 8px;
-      padding: 2px 8px;
-      font-size: 0.85rem;
-      cursor: pointer;
-      line-height: 1.4;
-    }
-
-    @keyframes centerFloatMotion {
-      0% { transform: translate(calc(-50% - 26px), -50%); }
-      50% { transform: translate(calc(-50% + 26px), calc(-50% - 6px)); }
-      100% { transform: translate(calc(-50% - 26px), -50%); }
-    }
-
-    .header {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 20px;
-      padding: 20px;
-      margin-bottom: 18px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-
-    .brand h1 {
-      margin: 0 0 6px;
-      font-size: 1.45rem;
-    }
-
-    .brand p {
-      margin: 0;
-      font-size: 0.92rem;
-      color: #cbd5e1;
-    }
-
-    .user-session-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .user-pill {
-      background: rgba(14, 165, 233, 0.18);
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #e0f2fe;
-      padding: 7px 12px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-    }
-
-    .controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .search-box {
-      flex: 1 1 240px;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(15, 23, 42, 0.75);
-      color: #fff;
-      font-size: 0.95rem;
-      outline: none;
-    }
-
-    .filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      padding: 10px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f8fafc;
-      font-size: 0.88rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .filter-btn.active {
-      background: #0ea5e9;
-      color: #082f49;
-      border-color: #0ea5e9;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background: rgba(255, 255, 255, 0.07);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 18px;
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.25);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .app-title {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-    }
-
-    .ver-badge {
-      background: rgba(56, 189, 248, 0.2);
-      color: #7dd3fc;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      direction: ltr;
-    }
-
-    .cat-tag {
-      align-self: flex-start;
-      background: rgba(20, 184, 166, 0.2);
-      color: #5eead4;
-      border: 1px solid rgba(94, 234, 212, 0.32);
-      padding: 3px 10px;
-      border-radius: 8px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .desc {
-      margin: 0 0 12px;
-      font-size: 0.86rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-      flex: 1;
-    }
-
-    .meta-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 12px;
-      padding-top: 10px;
-      border-top: 1px solid rgba(255, 255, 255, 0.1);
-    }
-
-    .lock-note {
-      color: #fbbf24;
-      font-weight: 700;
-    }
-
-    .unlock-note {
-      color: #6ee7b7;
-      font-weight: 700;
-    }
-
-    .actions {
-      display: flex;
-      gap: 8px;
-    }
-
-    button.btn {
-      flex: 1;
-      padding: 9px 10px;
-      border-radius: 10px;
-      border: none;
-      font-weight: 700;
-      font-size: 0.86rem;
-      cursor: pointer;
-    }
-
-    .btn-primary {
-      background: #0ea5e9;
-      color: #082f49;
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.12);
-      color: #fff;
-    }
-
-    .btn-danger {
-      background: rgba(239, 68, 68, 0.22);
-      color: #fca5a5;
-      border: 1px solid rgba(248, 113, 113, 0.35);
-    }
-
-    .empty {
-      text-align: center;
-      padding: 36px 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border-radius: 16px;
-      color: #cbd5e1;
-    }
-
-    .footer-bar {
-      margin-top: 28px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(15, 23, 42, 0.65);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      font-size: 0.85rem;
-      color: #cbd5e1;
-    }
-
-    /* النوافذ المنبثقة */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.82);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-      overflow-y: auto;
-    }
-
-    .modal-backdrop.open {
-      display: flex;
-    }
-
-    .modal {
-      width: 100%;
-      max-width: 450px;
-      background: #0f172a;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 20px;
-      padding: 20px;
-      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-
-    .modal.admin-modal {
-      max-width: 820px;
-    }
-
-    .modal h2 {
-      margin: 0 0 10px;
-      font-size: 1.2rem;
-    }
-
-    .modal p {
-      margin: 0 0 12px;
-      font-size: 0.9rem;
-      color: #cbd5e1;
-      line-height: 1.5;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 14px;
-      flex-wrap: wrap;
-    }
-
-    .admin-tabs {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-      padding-bottom: 10px;
-    }
-
-    .admin-tab {
-      padding: 8px 14px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(255, 255, 255, 0.06);
-      color: #e2e8f0;
-      font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .admin-tab.active {
-      background: #0ea5e9;
-      color: #082f49;
-      border-color: #0ea5e9;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .field-label {
-      display: block;
-      font-size: 0.8rem;
-      color: #94a3b8;
-      margin-bottom: 4px;
-    }
-
-    .field-input, .field-textarea, .field-select {
-      width: 100%;
-      padding: 9px 11px;
-      border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(15, 23, 42, 0.85);
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-    }
-
-    .field-textarea {
-      min-height: 70px;
-      resize: vertical;
-    }
-
-    .list-box {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .list-item {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 10px 12px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      font-size: 0.88rem;
-    }
-
-    .item-actions {
-      display: flex;
-      gap: 6px;
-    }
-
-    .mini-btn {
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: none;
-      font-size: 0.8rem;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .status-msg {
-      margin-top: 10px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #38bdf8;
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body>
-  <div id="centerFloatingBox" class="center-floating-box" role="status" aria-live="polite">
-    <span class="center-floating-text">تم تطوير هذا الموقع بواسطة رواد عبدالله</span>
-    <button id="closeCenterBtn" class="close-btn" type="button" aria-label="إغلاق">×</button>
-  </div>
+<body class="bg-stone-50 text-stone-800 min-h-screen flex flex-col selection:bg-brand-500 selection:text-white">
 
-  <div class="container">
-    <div class="header">
-      <div class="brand">
-        <h1 id="storeTitleDisplay">متجر التطبيقات والحزم</h1>
-        <p id="storeSubtitleDisplay">سجّل دخولك وأدخل كود التفعيل لتحميل التطبيقات والملفات المتاحة.</p>
+  <!-- شريط التنقل العلوي -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-stone-200 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-3">
+      <!-- شعار واسم المطعم -->
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 text-white flex items-center justify-center text-xl sm:text-2xl shadow-md">
+          🍽️
+        </div>
+        <div>
+          <h1 id="headerRestaurantName" class="text-lg sm:text-xl font-extrabold text-stone-900 leading-tight">مطعم المذاق الأصيل</h1>
+          <p class="text-xs text-stone-500 hidden sm:block">أشهى المأكولات الطازجة يومياً</p>
+        </div>
       </div>
-      <div class="user-session-bar">
-        <span id="userStatusPill" class="user-pill">زائر — غير مسجل</span>
-        <button id="openLoginBtn" class="filter-btn active" type="button">تسجيل الدخول / التفعيل</button>
-        <button id="logoutUserBtn" class="filter-btn" type="button" style="display:none;">خروج</button>
+
+      <!-- أزرار التبديل بين واجهة الزبائن ولوحة التحكم + السلة -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-stone-100 p-1 rounded-xl flex items-center border border-stone-200">
+          <button
+            id="btnCustomerView"
+            onclick="switchView('customer')"
+            class="px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-600 shadow-sm"
+          >
+            قائمة الطعام
+          </button>
+          <button
+            id="btnAdminView"
+            onclick="switchView('admin')"
+            class="px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition-all text-stone-600 hover:text-stone-900"
+          >
+            لوحة التحكم
+          </button>
+        </div>
+
+        <!-- زر فتح السلة (يظهر في وضع المنيو) -->
+        <button
+          id="cartToggleBtn"
+          onclick="toggleCart(true)"
+          class="relative p-3 rounded-xl bg-stone-900 hover:bg-stone-800 text-white transition-all flex items-center gap-2 shadow-sm"
+          aria-label="سلة الطلبات"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-brand-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="hidden md:inline text-sm font-semibold">السلة</span>
+          <span id="cartBadge" class="bg-brand-600 text-white text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+        </button>
       </div>
     </div>
+  </header>
 
-    <div class="controls">
-      <input id="searchInput" class="search-box" type="search" placeholder="ابحث باسم التطبيق أو النظام (أندرويد، iOS، أدوات)..." />
-      <div id="categoryFilters" class="filters"></div>
+  <!-- إشعارات عائمة بديلة عن alert() -->
+  <div id="toastContainer" class="fixed bottom-5 left-5 z-50 flex flex-col gap-2 max-w-xs w-full pointer-events-none"></div>
+
+  <!-- المحتوى الرئيسي -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+    <!-- ==================== 1. واجهة منيو الزبائن ==================== -->
+    <section id="customerSection" class="space-y-6">
+      <!-- بانر ترحيبي وشريط البحث -->
+      <div class="bg-gradient-to-l from-stone-900 via-stone-800 to-stone-900 rounded-3xl p-6 sm:p-8 text-white shadow-lg relative overflow-hidden">
+        <div class="relative z-10 max-w-2xl space-y-3">
+          <span class="inline-block px-3 py-1 rounded-full bg-brand-500/20 text-brand-100 text-xs font-semibold border border-brand-500/30">
+            اطلب مباشرة من طاولتك أو للتوصيل
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold leading-snug">تذوّق أطباقنا المحضّرة بكل شغف</h2>
+          <p class="text-stone-300 text-sm sm:text-base">اختر من تشكيلتنا الواسعة من المقبلات، الأطباق الرئيسية، المشروبات المنعشة والحلويات الفاخرة.</p>
+          
+          <!-- مربع البحث السريع -->
+          <div class="pt-2">
+            <div class="relative max-w-md">
+              <input
+                type="text"
+                id="searchInput"
+                oninput="renderCustomerMenu()"
+                placeholder="ابحث عن طبق، مشروب، أو مكون..."
+                class="w-full bg-white text-stone-900 placeholder-stone-400 rounded-2xl py-3 pr-11 pl-4 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500 shadow-md"
+              />
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-stone-400 absolute right-3.5 top-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="hidden lg:flex absolute left-10 top-1/2 -translate-y-1/2 text-8xl opacity-20 select-none">
+          🍲🥗🍹🍰
+        </div>
+      </div>
+
+      <!-- أزرار تصفية الأقسام -->
+      <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="categoryTabs">
+        <!-- يتم توليدها برمجياً -->
+      </div>
+
+      <!-- شبكة عرض الأطباق -->
+      <div id="menuGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <!-- يتم توليد بطاقات الأطباق برمجياً -->
+      </div>
+
+      <!-- رسالة عند عدم وجود نتائج -->
+      <div id="emptyMenuState" class="hidden text-center py-16 bg-white rounded-3xl border border-stone-200">
+        <div class="text-5xl mb-3">🔍</div>
+        <h3 class="text-lg font-bold text-stone-800">لا توجد أطباق مطابقة</h3>
+        <p class="text-sm text-stone-500 mt-1">جرّب البحث بكلمة أخرى أو اختر قسماً مختلفاً.</p>
+      </div>
+    </section>
+
+    <!-- ==================== 2. لوحة تحكم المطعم (Admin Dashboard) ==================== -->
+    <section id="adminSection" class="hidden space-y-6">
+      <!-- رأس لوحة التحكم والإحصائيات السريعة -->
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-3xl border border-stone-200 shadow-sm">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-stone-900">لوحة إدارة قائمة الطعام</h2>
+          <p class="text-sm text-stone-500 mt-1">أضف أطباقاً جديدة، عدّل الأسعار، أو أوقف الأصناف غير المتوفرة فوراً.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+          <button
+            onclick="openItemModal()"
+            class="px-5 py-3 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm transition-all flex items-center gap-2"
+          >
+            <span class="text-lg leading-none">+</span>
+            <span>إضافة صنف جديد</span>
+          </button>
+          <button
+            onclick="confirmResetModal(true)"
+            class="px-4 py-3 rounded-2xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-semibold text-sm transition-all"
+          >
+            استعادة القائمة الافتراضية
+          </button>
+        </div>
+      </div>
+
+      <!-- بطاقات ملخص سريعة -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">إجمالي الأصناف</p>
+          <p id="statTotal" class="text-2xl font-extrabold text-stone-900 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">الأصناف المتوفرة</p>
+          <p id="statAvailable" class="text-2xl font-extrabold text-emerald-600 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">غير متوفر حالياً</p>
+          <p id="statUnavailable" class="text-2xl font-extrabold text-rose-600 mt-1">0</p>
+        </div>
+        <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm">
+          <p class="text-xs font-semibold text-stone-500">الأقسام النشطة</p>
+          <p class="text-2xl font-extrabold text-brand-600 mt-1">4</p>
+        </div>
+      </div>
+
+      <!-- إعدادات سريعة لاسم المطعم والعملة -->
+      <div class="bg-white p-5 rounded-2xl border border-stone-200 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-end gap-4">
+        <div class="flex-1">
+          <label class="block text-xs font-bold text-stone-600 mb-1.5">اسم المطعم الظاهر للزبائن</label>
+          <input
+            type="text"
+            id="settingRestaurantName"
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </div>
+        <div class="sm:w-44">
+          <label class="block text-xs font-bold text-stone-600 mb-1.5">رمز العملة</label>
+          <input
+            type="text"
+            id="settingCurrency"
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </div>
+        <button
+          onclick="saveRestaurantSettings()"
+          class="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 text-white text-sm font-bold transition-all"
+        >
+          حفظ الإعدادات
+        </button>
+      </div>
+
+      <!-- تصفية جدول الإدارة -->
+      <div class="bg-white rounded-3xl border border-stone-200 shadow-sm overflow-hidden">
+        <div class="p-4 sm:p-5 border-b border-stone-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <h3 class="font-bold text-stone-800">قائمة الأصناف المسجلة</h3>
+          <div class="flex flex-wrap gap-2">
+            <select
+              id="adminCategoryFilter"
+              onchange="renderAdminTable()"
+              class="rounded-xl border border-stone-300 px-3 py-2 text-xs sm:text-sm bg-stone-50 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="all">جميع الأقسام</option>
+              <option value="المقبلات">المقبلات</option>
+              <option value="الأطباق الرئيسية">الأطباق الرئيسية</option>
+              <option value="المشروبات">المشروبات</option>
+              <option value="الحلويات">الحلويات</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- جدول متجاوب لإدارة الأطباق -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-right border-collapse">
+            <thead>
+              <tr class="bg-stone-50 border-b border-stone-200 text-xs font-bold text-stone-500">
+                <th class="py-3.5 px-4">الصنف</th>
+                <th class="py-3.5 px-4">القسم</th>
+                <th class="py-3.5 px-4">السعر</th>
+                <th class="py-3.5 px-4">الحالة</th>
+                <th class="py-3.5 px-4 text-center">إجراءات التحكم</th>
+              </tr>
+            </thead>
+            <tbody id="adminTableBody" class="divide-y divide-stone-100 text-sm">
+              <!-- يتم ملؤها برمجياً -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== التذييل (Footer) نظيف تماماً من أي حقوق مطورين ==================== -->
+  <footer class="bg-white border-t border-stone-200 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-stone-500">
+      <div class="flex items-center gap-2 font-bold text-stone-800">
+        <span>🍽️</span>
+        <span id="footerRestaurantName">مطعم المذاق الأصيل</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-4">
+        <span>ساعات العمل: 12:00 ظهراً - 12:00 منتصف الليل</span>
+        <span>•</span>
+        <span>للحجز والاستفسار: 920000000</span>
+      </div>
     </div>
+  </footer>
 
-    <div id="appsGrid" class="grid"></div>
-    <div id="emptyState" class="empty" style="display: none;">لا توجد تطبيقات مطابقة لبحثك حالياً.</div>
+  <!-- ==================== نافذة سلة الطلبات الجانبية ==================== -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <!-- خلفية معتمة -->
+    <div onclick="toggleCart(false)" class="absolute inset-0 bg-stone-900/50 backdrop-blur-xs transition-opacity"></div>
+    <!-- لوحة السلة -->
+    <div class="absolute inset-y-0 left-0 max-w-md w-full bg-white shadow-2xl flex flex-col">
+      <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-xl">🛍️</span>
+          <h3 class="text-lg font-extrabold text-stone-900">سلة طلباتك</h3>
+        </div>
+        <button onclick="toggleCart(false)" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500 font-bold">✕</button>
+      </div>
 
-    <footer class="footer-bar">
-      <span>إدارة التطبيقات وأكواد التفعيل</span>
-      <button id="openOwnerBtn" class="filter-btn" type="button">لوحة تحكم المالك</button>
-    </footer>
+      <!-- عناصر السلة -->
+      <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+        <!-- يتم توليدها برمجياً -->
+      </div>
+
+      <!-- ملخص السعر وإرسال الطلب -->
+      <div id="cartFooter" class="p-5 border-t border-stone-200 bg-stone-50 space-y-4">
+        <div>
+          <label class="block text-xs font-bold text-stone-600 mb-1">رقم الطاولة أو ملاحظات الطلب (اختياري)</label>
+          <input
+            type="text"
+            id="orderNoteInput"
+            placeholder="مثال: طاولة رقم 5 - بدون بصل"
+            class="w-full rounded-xl border border-stone-300 bg-white px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
+        </div>
+
+        <div class="space-y-1.5 text-sm">
+          <div class="flex justify-between text-stone-500">
+            <span>المجموع الفرعي</span>
+            <span id="cartSubtotal">0</span>
+          </div>
+          <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-stone-200">
+            <span>الإجمالي الكلي</span>
+            <span id="cartTotal" class="text-brand-600">0</span>
+          </div>
+        </div>
+
+        <div class="flex gap-2">
+          <button
+            onclick="submitCustomerOrder()"
+            class="flex-1 py-3 px-4 rounded-2xl bg-brand-600 hover:bg-brand-700 text-white font-extrabold text-sm shadow-md transition-all"
+          >
+            تأكيد وإرسال الطلب
+          </button>
+          <button
+            onclick="clearCart()"
+            class="py-3 px-4 rounded-2xl bg-stone-200 hover:bg-stone-300 text-stone-700 font-bold text-sm transition-all"
+          >
+            إفراغ
+          </button>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <!-- نافذة تسجيل الدخول وكود التفعيل للمستخدم -->
-  <div id="userLoginModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">تسجيل الدخول وكود التفعيل</h2>
-        <button id="closeUserLoginBtn" class="close-btn" type="button">×</button>
+  <!-- ==================== نافذة إضافة / تعديل صنف في لوحة التحكم ==================== -->
+  <div id="itemModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="closeItemModal()" class="absolute inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-100 pb-3">
+        <h3 id="modalTitle" class="text-lg font-extrabold text-stone-900">إضافة صنف جديد</h3>
+        <button onclick="closeItemModal()" class="p-2 rounded-xl hover:bg-stone-100 text-stone-500">✕</button>
       </div>
-      <p>أدخل اسم المستخدم وكود التفعيل الصالح لتفعيل حسابك وتحميل التطبيقات المحمية.</p>
-      <form id="userActivationForm">
-        <div style="margin-bottom:10px;">
-          <label class="field-label">اسم المستخدم أو البريد</label>
-          <input id="loginUsername" class="field-input" type="text" required placeholder="مثال: أحمد" />
+
+      <form id="itemForm" onsubmit="handleSaveItem(event)" class="space-y-4">
+        <input type="hidden" id="itemId" />
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">اسم الصنف *</label>
+          <input
+            type="text"
+            id="itemName"
+            required
+            placeholder="مثال: مشويات مشكلة ملكية"
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          />
         </div>
-        <div style="margin-bottom:10px;">
-          <label class="field-label">كود التفعيل</label>
-          <input id="loginActivationCode" class="field-input" type="text" required placeholder="مثال: PRO-2026" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">القسم *</label>
+            <select
+              id="itemCategory"
+              required
+              class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand-500"
+            >
+              <option value="المقبلات">المقبلات</option>
+              <option value="الأطباق الرئيسية">الأطباق الرئيسية</option>
+              <option value="المشروبات">المشروبات</option>
+              <option value="الحلويات">الحلويات</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">السعر *</label>
+            <input
+              type="number"
+              id="itemPrice"
+              required
+              min="0"
+              step="0.5"
+              placeholder="مثال: 45"
+              class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
         </div>
-        <div class="modal-actions">
-          <button class="btn btn-primary" type="submit">تفعيل ودخول</button>
-          <button id="cancelUserLoginBtn" class="btn btn-secondary" type="button">إلغاء</button>
+
+        <div>
+          <label class="block text-xs font-bold text-stone-700 mb-1">وصف الطبق</label>
+          <textarea
+            id="itemDescription"
+            rows="2"
+            placeholder="اذكر المكونات الرئيسية وطريقة التحضير..."
+            class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500"
+          ></textarea>
         </div>
-        <div id="userLoginFeedback" class="status-msg" style="color:#fca5a5;"></div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-xs font-bold text-stone-700 mb-1">أيقونة تعبيرية</label>
+            <input
+              type="text"
+              id="itemEmoji"
+              placeholder="🍔"
+              maxlength="4"
+              class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm text-center focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-bold text-stone-700 mb-1">رابط صورة (اختياري)</label>
+            <input
+              type="url"
+              id="itemImage"
+              placeholder="https://example.com/dish.jpg"
+              class="w-full rounded-xl border border-stone-300 px-3.5 py-2.5 text-sm text-left dir-ltr focus:outline-none focus:ring-2 focus:ring-brand-500"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-1">
+          <input type="checkbox" id="itemAvailable" checked class="w-4 h-4 accent-brand-600 rounded" />
+          <label for="itemAvailable" class="text-sm font-semibold text-stone-700">متوفر حالياً للطلب</label>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-4 border-t border-stone-100">
+          <button
+            type="button"
+            onclick="closeItemModal()"
+            class="px-4 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm"
+          >
+            إلغاء
+          </button>
+          <button
+            type="submit"
+            class="px-6 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-sm"
+          >
+            حفظ الصنف
+          </button>
+        </div>
       </form>
     </div>
   </div>
 
-  <!-- نافذة تفاصيل التطبيق -->
-  <div id="appDetailsModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <h2 id="detailTitle"></h2>
-      <p id="detailDesc"></p>
-      <p id="detailMeta"></p>
-      <div class="modal-actions">
-        <button id="detailDownloadBtn" class="btn btn-primary" type="button">تحميل التطبيق</button>
-        <button id="closeDetailBtn" class="btn btn-secondary" type="button">إغلاق</button>
+  <!-- ==================== نافذة تأكيد استعادة البيانات الافتراضية ==================== -->
+  <div id="resetConfirmModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+    <div onclick="confirmResetModal(false)" class="absolute inset-0 bg-stone-900/60 backdrop-blur-xs"></div>
+    <div class="relative bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl text-center space-y-4">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center text-2xl mx-auto">⚠️</div>
+      <h3 class="text-lg font-extrabold text-stone-900">استعادة القائمة الافتراضية؟</h3>
+      <p class="text-sm text-stone-500">سيؤدي هذا إلى استبدال التعديلات الحالية بالأطباق الافتراضية للمطعم.</p>
+      <div class="flex gap-2 pt-2">
+        <button onclick="resetToDefaultData()" class="flex-1 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm">نعم، استعادة</button>
+        <button onclick="confirmResetModal(false)" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 text-stone-700 font-bold text-sm">تراجع</button>
       </div>
     </div>
   </div>
 
-  <!-- لوحة تحكم المالك لرفع الملفات وإدارة الأكواد -->
-  <div id="ownerModal" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal admin-modal">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
-        <h2 style="margin:0;">لوحة تحكم المالك</h2>
-        <button id="closeOwnerBtn" class="close-btn" type="button">×</button>
-      </div>
-
-      <div id="ownerLoginBox">
-        <p>أدخل رمز المالك لرفع ملفات التطبيقات، إضافة التطبيقات، وإنشاء أكواد التفعيل.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input id="ownerPinInput" class="field-input" style="max-width:220px;" type="password" placeholder="رمز المالك (الافتراضي 1234)" />
-          <button id="ownerLoginBtn" class="btn btn-primary" style="max-width:140px;" type="button">دخول</button>
-        </div>
-        <p id="ownerLoginError" style="color:#fca5a5;margin-top:8px;display:none;">رمز المالك غير صحيح.</p>
-      </div>
-
-      <div id="ownerPanelContent" style="display:none;">
-        <div class="admin-tabs">
-          <button class="admin-tab active" data-tab="tabUploadApps" type="button">رفع التطبيقات والملفات</button>
-          <button class="admin-tab" data-tab="tabActivationCodes" type="button">أكواد التفعيل</button>
-          <button class="admin-tab" data-tab="tabStoreSettings" type="button">إعدادات المتجر</button>
-        </div>
-
-        <!-- رفع وإدارة التطبيقات -->
-        <div id="tabUploadApps" class="admin-tab-panel">
-          <form id="appUploadForm">
-            <input type="hidden" id="editAppId" />
-            <div class="form-grid">
-              <div>
-                <label class="field-label">اسم التطبيق</label>
-                <input id="appNameInput" class="field-input" type="text" required placeholder="مثال: مشغل وسائط ذكي" />
-              </div>
-              <div>
-                <label class="field-label">الفئة / النظام</label>
-                <input id="appCategoryInput" class="field-input" type="text" required placeholder="مثال: أندرويد / iOS / أدوات" />
-              </div>
-              <div>
-                <label class="field-label">رقم الإصدار</label>
-                <input id="appVersionInput" class="field-input" type="text" value="v1.0.0" placeholder="v1.0.0" />
-              </div>
-              <div>
-                <label class="field-label">حالة التحميل</label>
-                <select id="appRequiresCodeInput" class="field-select">
-                  <option value="true">يتطلب تسجيل دخول وكود تفعيل</option>
-                  <option value="false">مجاني متاح للجميع</option>
-                </select>
-              </div>
-              <div>
-                <label class="field-label">رفع ملف التطبيق من الجهاز (APK / IPA / ZIP...)</label>
-                <input id="appFileInput" class="field-input" type="file" />
-              </div>
-              <div>
-                <label class="field-label">أو رابط تحميل مباشر (اختياري)</label>
-                <input id="appUrlInput" class="field-input" type="url" placeholder="https://..." />
-              </div>
-            </div>
-            <div>
-              <label class="field-label">وصف التطبيق وملاحظات التثبيت</label>
-              <textarea id="appDescInput" class="field-textarea" placeholder="اكتب وصفاً للتطبيق ومميزاته..."></textarea>
-            </div>
-            <div class="modal-actions">
-              <button id="saveAppBtn" class="btn btn-primary" type="submit">نشر التطبيق</button>
-              <button id="cancelEditAppBtn" class="btn btn-secondary" type="button" style="display:none;">إلغاء التعديل</button>
-            </div>
-            <div id="uploadStatusMsg" class="status-msg"></div>
-          </form>
-
-          <div id="ownerAppsList" class="list-box"></div>
-        </div>
-
-        <!-- إدارة أكواد التفعيل -->
-        <div id="tabActivationCodes" class="admin-tab-panel" style="display:none;">
-          <form id="activationCodeForm">
-            <div class="form-grid">
-              <div>
-                <label class="field-label">كود التفعيل</label>
-                <input id="newCodeValue" class="field-input" type="text" required placeholder="مثال: VIP-2026" />
-              </div>
-              <div>
-                <label class="field-label">ملاحظة أو صلاحية الكود</label>
-                <input id="newCodeNote" class="field-input" type="text" placeholder="مثال: باقة كاملة / مستخدم واحد" />
-              </div>
-            </div>
-            <button class="btn btn-primary" type="submit">إضافة كود التفعيل</button>
-          </form>
-          <div id="ownerCodesList" class="list-box"></div>
-        </div>
-
-        <!-- إعدادات المتجر -->
-        <div id="tabStoreSettings" class="admin-tab-panel" style="display:none;">
-          <div class="form-grid">
-            <div>
-              <label class="field-label">اسم المتجر</label>
-              <input id="setStoreTitle" class="field-input" type="text" />
-            </div>
-            <div>
-              <label class="field-label">وصف المتجر</label>
-              <input id="setStoreSubtitle" class="field-input" type="text" />
-            </div>
-            <div>
-              <label class="field-label">رمز دخول لوحة المالك</label>
-              <input id="setOwnerPin" class="field-input" type="text" />
-            </div>
-          </div>
-          <div class="modal-actions">
-            <button id="saveStoreSettingsBtn" class="btn btn-primary" type="button">حفظ الإعدادات</button>
-            <button id="resetStoreBtn" class="btn btn-danger" type="button">استعادة الافتراضي</button>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
+  <!-- ==================== المنطق البرمجي للتطبيق ==================== -->
   <script>
-    const META_STORAGE_KEY = "BRLIN_PIP_APPSTORE_META_V1";
-    const SESSION_STORAGE_KEY = "BRLIN_PIP_APPSTORE_SESSION_V1";
-    const DB_NAME = "BRLIN_PIP_APPSTORE_FILES_DB";
-    const DB_VERSION = 1;
-    const FILE_STORE = "app_files";
-
-    const DEFAULT_META = {
-      ownerPin: "1234",
-      storeTitle: "متجر التطبيقات والحزم",
-      storeSubtitle: "سجّل دخولك وأدخل كود التفعيل لتحميل التطبيقات والملفات المتاحة.",
-      activationCodes: [
-        { code: "PRO-2026", note: "كود تفعيل افتراضي", active: true }
-      ],
-      apps: [
-        {
-          id: 1,
-          name: "أداة فحص الشبكة والاتصال",
-          category: "أدوات",
-          version: "v2.1.0",
-          requiresCode: true,
-          fileId: null,
-          fileName: "",
-          fileSize: 0,
-          downloadUrl: "",
-          description: "تطبيق عملي لفحص استقرار الشبكة وقياس سرعة الاستجابة وتنظيم إعدادات الاتصال."
-        },
-        {
-          id: 2,
-          name: "مدير الملاحظات والملفات السريع",
-          category: "إنتاجية",
-          version: "v1.4.2",
-          requiresCode: false,
-          fileId: null,
-          fileName: "",
-          fileSize: 0,
-          downloadUrl: "",
-          description: "حزمة خفيفة لتنظيم الملاحظات والمهام اليومية مع بحث سريع وواجهة عربية."
-        }
-      ]
+    // مفاتيح التخزين المحلي
+    const STORAGE_KEYS = {
+      MENU: 'restaurant_menu_items_v1',
+      SETTINGS: 'restaurant_settings_v1',
+      CART: 'restaurant_cart_v1'
     };
 
-    function loadMeta() {
-      try {
-        const raw = localStorage.getItem(META_STORAGE_KEY);
-        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_META));
-        const parsed = JSON.parse(raw);
-        return {
-          ...JSON.parse(JSON.stringify(DEFAULT_META)),
-          ...parsed,
-          activationCodes: Array.isArray(parsed.activationCodes) ? parsed.activationCodes : [...DEFAULT_META.activationCodes],
-          apps: Array.isArray(parsed.apps) ? parsed.apps : [...DEFAULT_META.apps]
-        };
-      } catch {
-        return JSON.parse(JSON.stringify(DEFAULT_META));
+    // الأقسام الرئيسية المعتمدة
+    const CATEGORIES = ['الكل', 'المقبلات', 'الأطباق الرئيسية', 'المشروبات', 'الحلويات'];
+
+    // بيانات افتراضية غنية للمطعم
+    const DEFAULT_MENU_ITEMS = [
+      {
+        id: '1',
+        name: 'حمص باللحمة والصنوبر',
+        category: 'المقبلات',
+        price: 24,
+        description: 'حمص كريمي محضّر يومياً مع قطع لحم الضأن المتبلة والصنوبر المحمص وزيت الزيتون البكر.',
+        emoji: '🥗',
+        image: '',
+        available: true
+      },
+      {
+        id: '2',
+        name: 'سمبوسة مقرمشة مشكلة',
+        category: 'المقبلات',
+        price: 18,
+        description: '4 قطع من السمبوسة الذهبية بحشوة الجبن والنعناع واللحم المفروم المتبل.',
+        emoji: '🥟',
+        image: '',
+        available: true
+      },
+      {
+        id: '3',
+        name: 'تبولة شامية طازجة',
+        category: 'المقبلات',
+        price: 16,
+        description: 'بقدونس مفروم ناعم مع البرغل والطماطم وعصير الليمون الطازج.',
+        emoji: '🌿',
+        image: '',
+        available: true
+      },
+      {
+        id: '4',
+        name: 'مشويات مشكلة على الفحم',
+        category: 'الأطباق الرئيسية',
+        price: 68,
+        description: 'تشكيلة فاخرة من الكباب، الشيش طاووق، وأوصال اللحم المشوية تقدم مع الأرز والخبز الساخن.',
+        emoji: '🍢',
+        image: '',
+        available: true
+      },
+      {
+        id: '5',
+        name: 'كبسة دجاج مدخن بالأعشاب',
+        category: 'الأطباق الرئيسية',
+        price: 45,
+        description: 'نصف دجاجة مطهوة بخلطة البهارات الخاصة مع أرز بسمتي طويل الحبة وصلصة الدقوس.',
+        emoji: '🍗',
+        image: '',
+        available: true
+      },
+      {
+        id: '6',
+        name: 'برجر اللحم الفاخر بالجبن',
+        category: 'الأطباق الرئيسية',
+        price: 42,
+        description: 'شريحة لحم بقري مشوي مع جبن الشيدر الذائب وصوص المطعم الخاص والبطاطس المقرمشة.',
+        emoji: '🍔',
+        image: '',
+        available: true
+      },
+      {
+        id: '7',
+        name: 'عصير ليمون بالنعناع المثلج',
+        category: 'المشروبات',
+        price: 14,
+        description: 'عصير ليمون طازج مخفوق مع أوراق النعناع الخضراء والثلج المجروش.',
+        emoji: '🍹',
+        image: '',
+        available: true
+      },
+      {
+        id: '8',
+        name: 'موهيتو التوت الأزرق',
+        category: 'المشروبات',
+        price: 17,
+        description: 'انتعاش الصيف بمزيج التوت الأزرق، شرائح الليمون، النعناع والمياه الفوارة.',
+        emoji: '🥤',
+        image: '',
+        available: true
+      },
+      {
+        id: '9',
+        name: 'كنافة نابلسية ساخنة',
+        category: 'الحلويات',
+        price: 26,
+        description: 'كنافة محشوة بالجبن العكاوي الفاخر ومزينة بالفستق الحلبي والقطر المعتدل.',
+        emoji: '🍮',
+        image: '',
+        available: true
+      },
+      {
+        id: '10',
+        name: 'كيكة الشوكولاتة الذائبة',
+        category: 'الحلويات',
+        price: 28,
+        description: 'كيكة شوكولاتة دافئة بقلب سائل تقدم مع كرة آيس كريم الفانيليا.',
+        emoji: '🍰',
+        image: '',
+        available: false
       }
-    }
+    ];
 
-    function loadSession() {
+    const DEFAULT_SETTINGS = {
+      restaurantName: 'مطعم المذاق الأصيل',
+      currency: 'ر.س'
+    };
+
+    // حالة التطبيق
+    let menuItems = [];
+    let settings = { ...DEFAULT_SETTINGS };
+    let cart = [];
+    let selectedCategory = 'الكل';
+
+    // تهيئة البيانات عند تحميل الصفحة
+    function initApp() {
       try {
-        const raw = localStorage.getItem(SESSION_STORAGE_KEY);
-        return raw ? JSON.parse(raw) : null;
-      } catch {
-        return null;
+        const savedMenu = localStorage.getItem(STORAGE_KEYS.MENU);
+        menuItems = savedMenu ? JSON.parse(savedMenu) : [...DEFAULT_MENU_ITEMS];
+        if (!savedMenu) saveMenuToStorage();
+
+        const savedSettings = localStorage.getItem(STORAGE_KEYS.SETTINGS);
+        settings = savedSettings ? JSON.parse(savedSettings) : { ...DEFAULT_SETTINGS };
+
+        const savedCart = localStorage.getItem(STORAGE_KEYS.CART);
+        cart = savedCart ? JSON.parse(savedCart) : [];
+      } catch (e) {
+        console.error('خطأ في قراءة البيانات المحلية:', e);
+        menuItems = [...DEFAULT_MENU_ITEMS];
       }
+
+      applySettingsToUI();
+      renderCategoryTabs();
+      renderCustomerMenu();
+      renderAdminTable();
+      updateCartUI();
     }
 
-    let meta = loadMeta();
-    let session = loadSession();
-    let activeCategory = "الكل";
-    let searchQuery = "";
-
-    function saveMeta() {
-      localStorage.setItem(META_STORAGE_KEY, JSON.stringify(meta));
+    // حفظ البيانات في localStorage
+    function saveMenuToStorage() {
+      localStorage.setItem(STORAGE_KEYS.MENU, JSON.stringify(menuItems));
     }
 
-    function saveSession(val) {
-      session = val;
-      if (val) {
-        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(val));
+    function saveCartToStorage() {
+      localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+    }
+
+    // تطبيق الإعدادات على الواجهة
+    function applySettingsToUI() {
+      document.getElementById('headerRestaurantName').textContent = settings.restaurantName;
+      document.getElementById('footerRestaurantName').textContent = settings.restaurantName;
+      document.title = `${settings.restaurantName} | المنيو ولوحة التحكم`;
+      document.getElementById('settingRestaurantName').value = settings.restaurantName;
+      document.getElementById('settingCurrency').value = settings.currency;
+    }
+
+    function saveRestaurantSettings() {
+      const nameVal = document.getElementById('settingRestaurantName').value.trim();
+      const currencyVal = document.getElementById('settingCurrency').value.trim();
+      if (!nameVal) {
+        showToast('يرجى إدخال اسم المطعم', 'error');
+        return;
+      }
+      settings.restaurantName = nameVal;
+      settings.currency = currencyVal || 'ر.س';
+      localStorage.setItem(STORAGE_KEYS.SETTINGS, JSON.stringify(settings));
+      applySettingsToUI();
+      renderCustomerMenu();
+      renderAdminTable();
+      updateCartUI();
+      showToast('تم حفظ إعدادات المطعم بنجاح');
+    }
+
+    // التبديل بين واجهة الزبائن ولوحة التحكم
+    function switchView(view) {
+      const customerSec = document.getElementById('customerSection');
+      const adminSec = document.getElementById('adminSection');
+      const btnCust = document.getElementById('btnCustomerView');
+      const btnAdmin = document.getElementById('btnAdminView');
+      const cartBtn = document.getElementById('cartToggleBtn');
+
+      if (view === 'customer') {
+        customerSec.classList.remove('hidden');
+        adminSec.classList.add('hidden');
+        cartBtn.classList.remove('hidden');
+
+        btnCust.className = 'px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-600 shadow-sm';
+        btnAdmin.className = 'px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition-all text-stone-600 hover:text-stone-900';
+        renderCustomerMenu();
       } else {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
+        customerSec.classList.add('hidden');
+        adminSec.classList.remove('hidden');
+        cartBtn.classList.add('hidden');
+
+        btnAdmin.className = 'px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition-all bg-white text-brand-600 shadow-sm';
+        btnCust.className = 'px-3 py-2 sm:px-4 rounded-lg text-xs sm:text-sm font-bold transition-all text-stone-600 hover:text-stone-900';
+        renderAdminTable();
       }
     }
 
-    // قاعدة بيانات IndexedDB لتخزين الملفات المرفوعة محلياً
-    function openFilesDB() {
-      return new Promise((resolve, reject) => {
-        if (!("indexedDB" in window)) {
-          reject(new Error("IndexedDB غير مدعوم في هذا المتصفح"));
-          return;
-        }
-        const req = indexedDB.open(DB_NAME, DB_VERSION);
-        req.onupgradeneeded = e => {
-          const db = e.target.result;
-          if (!db.objectStoreNames.contains(FILE_STORE)) {
-            db.createObjectStore(FILE_STORE, { keyPath: "id" });
+    // ==================== وظائف واجهة الزبائن ====================
+
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      container.innerHTML = CATEGORIES.map(cat => {
+        const isActive = cat === selectedCategory;
+        const activeClasses = isActive
+          ? 'bg-brand-600 text-white shadow-sm border-brand-600'
+          : 'bg-white text-stone-700 hover:bg-stone-100 border-stone-200';
+        return `
+          <button
+            onclick="selectCategory('${cat}')"
+            class="px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-bold border whitespace-nowrap transition-all ${activeClasses}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(cat) {
+      selectedCategory = cat;
+      renderCategoryTabs();
+      renderCustomerMenu();
+    }
+
+    function renderCustomerMenu() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('menuGrid');
+      const emptyState = document.getElementById('emptyMenuState');
+
+      const filtered = menuItems.filter(item => {
+        const matchesCat = selectedCategory === 'الكل' || item.category === selectedCategory;
+        const matchesSearch =
+          item.name.toLowerCase().includes(query) ||
+          (item.description && item.description.toLowerCase().includes(query));
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const hasImage = item.image && item.image.trim() !== '';
+        const visualBlock = hasImage
+          ? `<img src="${item.image}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="w-full h-44 object-cover" />
+             <div class="hidden w-full h-44 bg-gradient-to-br from-brand-50 to-orange-100 items-center justify-center text-6xl select-none">${item.emoji || '🍽️'}</div>`
+          : `<div class="w-full h-44 bg-gradient-to-br from-brand-50 to-orange-100 flex items-center justify-center text-6xl select-none">${item.emoji || '🍽️'}</div>`;
+
+        return `
+          <article class="bg-white rounded-3xl border border-stone-200 overflow-hidden shadow-sm hover:shadow-md transition-all flex flex-col justify-between ${!item.available ? 'opacity-75' : ''}">
+            <div>
+              <div class="relative">
+                ${visualBlock}
+                <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 backdrop-blur text-stone-800 text-xs font-bold shadow-xs">
+                  ${item.category}
+                </span>
+                ${!item.available ? `
+                  <div class="absolute inset-0 bg-stone-900/50 flex items-center justify-center">
+                    <span class="px-4 py-1.5 rounded-full bg-rose-600 text-white text-xs font-extrabold shadow">نفدت الكمية حالياً</span>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div class="p-5 space-y-2">
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="text-base sm:text-lg font-extrabold text-stone-900 leading-snug">${item.name}</h3>
+                  <span class="text-base sm:text-lg font-extrabold text-brand-600 whitespace-nowrap">
+                    ${Number(item.price).toFixed(0)} <span class="text-xs font-bold">${settings.currency}</span>
+                  </span>
+                </div>
+                <p class="text-xs sm:text-sm text-stone-500 leading-relaxed line-clamp-2">
+                  ${item.description || 'طبق محضّر بعناية من أجود المكونات الطازجة.'}
+                </p>
+              </div>
+            </div>
+
+            <div class="px-5 pb-5 pt-2">
+              <button
+                onclick="addToCart('${item.id}')"
+                ${!item.available ? 'disabled' : ''}
+                class="w-full py-3 px-4 rounded-2xl font-bold text-sm transition-all flex items-center justify-center gap-2 ${
+                  item.available
+                    ? 'bg-stone-900 hover:bg-brand-600 text-white shadow-xs active:scale-98'
+                    : 'bg-stone-200 text-stone-400 cursor-not-allowed'
+                }"
+              >
+                <span>${item.available ? '+ أضف إلى السلة' : 'غير متوفر'}</span>
+              </button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // ==================== وظائف سلة الطلبات ====================
+
+    function toggleCart(open) {
+      const drawer = document.getElementById('cartDrawer');
+      if (open) {
+        drawer.classList.remove('hidden');
+        updateCartUI();
+      } else {
+        drawer.classList.add('hidden');
+      }
+    }
+
+    function addToCart(itemId) {
+      const item = menuItems.find(i => i.id === itemId);
+      if (!item || !item.available) return;
+
+      const existing = cart.find(c => c.id === itemId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({ id: item.id, name: item.name, price: Number(item.price), emoji: item.emoji || '🍽️', qty: 1 });
+      }
+      saveCartToStorage();
+      updateCartUI();
+      showToast(`تمت إضافة "${item.name}" للسلة`);
+    }
+
+    function changeCartQty(itemId, delta) {
+      const idx = cart.findIndex(c => c.id === itemId);
+      if (idx === -1) return;
+
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      saveCartToStorage();
+      updateCartUI();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCartToStorage();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cartBadge').textContent = totalItems;
+
+      const container = document.getElementById('cartItemsContainer');
+      const footer = document.getElementById('cartFooter');
+
+      if (cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-stone-400">
+            <span class="text-5xl mb-3">🛒</span>
+            <p class="font-bold text-stone-700">سلة الطلبات فارغة</p>
+            <p class="text-xs mt-1">اختر أطباقك المفضلة من القائمة لإضافتها هنا.</p>
+          </div>
+        `;
+        footer.classList.add('hidden');
+        return;
+      }
+
+      footer.classList.remove('hidden');
+      let subtotal = 0;
+
+      container.innerHTML = cart.map(item => {
+        const itemTotal = item.price * item.qty;
+        subtotal += itemTotal;
+        return `
+          <div class="flex items-center justify-between gap-3 bg-stone-50 p-3.5 rounded-2xl border border-stone-200">
+            <div class="flex items-center gap-3">
+              <span class="text-2xl">${item.emoji}</span>
+              <div>
+                <h4 class="text-sm font-bold text-stone-900">${item.name}</h4>
+                <p class="text-xs font-semibold text-brand-600">${itemTotal} ${settings.currency}</p>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 bg-white border border-stone-200 rounded-xl p-1">
+              <button onclick="changeCartQty('${item.id}', -1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold text-stone-700">-</button>
+              <span class="text-xs font-extrabold w-5 text-center">${item.qty}</span>
+              <button onclick="changeCartQty('${item.id}', 1)" class="w-7 h-7 rounded-lg hover:bg-stone-100 font-bold text-brand-600">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('cartSubtotal').textContent = `${subtotal} ${settings.currency}`;
+      document.getElementById('cartTotal').textContent = `${subtotal} ${settings.currency}`;
+    }
+
+    function submitCustomerOrder() {
+      if (cart.length === 0) return;
+      const note = document.getElementById('orderNoteInput').value.trim();
+      clearCart();
+      document.getElementById('orderNoteInput').value = '';
+      toggleCart(false);
+      showToast(note ? `تم إرسال طلبك بنجاح (${note})!` : 'تم إرسال طلبك للمطبخ بنجاح!');
+    }
+
+    // ==================== وظائف لوحة تحكم المطعم (Admin) ====================
+
+    function renderAdminTable() {
+      const filterCat = document.getElementById('adminCategoryFilter').value;
+      const tbody = document.getElementById('adminTableBody');
+
+      // تحديث الإحصائيات
+      const total = menuItems.length;
+      const availableCount = menuItems.filter(i => i.available).length;
+      document.getElementById('statTotal').textContent = total;
+      document.getElementById('statAvailable').textContent = availableCount;
+      document.getElementById('statUnavailable').textContent = total - availableCount;
+
+      const filtered = filterCat === 'all'
+        ? menuItems
+        : menuItems.filter(i => i.category === filterCat);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="5" class="py-10 text-center text-stone-400 font-semibold">
+              لا توجد أصناف في هذا القسم حالياً.
+            </td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-stone-50/80 transition-colors">
+          <td class="py-3.5 px-4">
+            <div class="flex items-center gap-3">
+              <span class="w-10 h-10 rounded-xl bg-brand-50 flex items-center justify-center text-xl shrink-0">
+                ${item.emoji || '🍽️'}
+              </span>
+              <div>
+                <p class="font-bold text-stone-900">${item.name}</p>
+                <p class="text-xs text-stone-400 line-clamp-1 max-w-xs">${item.description || 'بدون وصف'}</p>
+              </div>
+            </div>
+          </td>
+          <td class="py-3.5 px-4">
+            <span class="px-2.5 py-1 rounded-lg bg-stone-100 text-stone-700 text-xs font-bold">${item.category}</span>
+          </td>
+          <td class="py-3.5 px-4 font-extrabold text-stone-900 whitespace-nowrap">
+            ${item.price} ${settings.currency}
+          </td>
+          <td class="py-3.5 px-4">
+            <button
+              onclick="toggleItemAvailability('${item.id}')"
+              class="px-3 py-1 rounded-full text-xs font-bold transition-all ${
+                item.available
+                  ? 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200'
+                  : 'bg-rose-100 text-rose-700 hover:bg-rose-200'
+              }"
+            >
+              ${item.available ? '● متوفر' : '○ غير متوفر'}
+            </button>
+          </td>
+          <td class="py-3.5 px-4">
+            <div class="flex items-center justify-center gap-2">
+              <button
+                onclick="openItemModal('${item.id}')"
+                class="px-3 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-700 text-xs font-bold transition-all"
+              >
+                تعديل
+              </button>
+              <button
+                onclick="deleteMenuItem('${item.id}')"
+                class="px-3 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-all"
+              >
+                حذف
+              </button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function toggleItemAvailability(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return;
+      item.available = !item.available;
+      saveMenuToStorage();
+      renderAdminTable();
+      renderCustomerMenu();
+      showToast(`تم تحديث حالة "${item.name}"`);
+    }
+
+    function deleteMenuItem(id) {
+      const item = menuItems.find(i => i.id === id);
+      if (!item) return;
+      menuItems = menuItems.filter(i => i.id !== id);
+      cart = cart.filter(c => c.id !== id);
+      saveMenuToStorage();
+      saveCartToStorage();
+      renderAdminTable();
+      renderCustomerMenu();
+      updateCartUI();
+      showToast(`تم حذف "${item.name}" من القائمة`);
+    }
+
+    // إدارة نافذة الإضافة والتعديل
+    function openItemModal(editId = null) {
+      const modal = document.getElementById('itemModal');
+      const form = document.getElementById('itemForm');
+      form.reset();
+
+      if (editId) {
+        const item = menuItems.find(i => i.id === editId);
+        if (!item) return;
+        document.getElementById('modalTitle').textContent = 'تعديل بيانات الصنف';
+        document.getElementById('itemId').value = item.id;
+        document.getElementById('itemName').value = item.name;
+        document.getElementById('itemCategory').value = item.category;
+        document.getElementById('itemPrice').value = item.price;
+        document.getElementById('itemDescription').value = item.description || '';
+        document.getElementById('itemEmoji').value = item.emoji || '🍽️';
+        document.getElementById('itemImage').value = item.image || '';
+        document.getElementById('itemAvailable').checked = item.available;
+      } else {
+        document.getElementById('modalTitle').textContent = 'إضافة صنف جديد';
+        document.getElementById('itemId').value = '';
+        document.getElementById('itemEmoji').value = '🍽️';
+        document.getElementById('itemAvailable').checked = true;
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeItemModal() {
+      const modal = document.getElementById('itemModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleSaveItem(event) {
+      event.preventDefault();
+      const id = document.getElementById('itemId').value;
+      const name = document.getElementById('itemName').value.trim();
+      const category = document.getElementById('itemCategory').value;
+      const price = parseFloat(document.getElementById('itemPrice').value);
+      const description = document.getElementById('itemDescription').value.trim();
+      const emoji = document.getElementById('itemEmoji').value.trim() || '🍽️';
+      const image = document.getElementById('itemImage').value.trim();
+      const available = document.getElementById('itemAvailable').checked;
+
+      if (!name || isNaN(price) || price < 0) {
+        showToast('يرجى التحقق من الاسم والسعر', 'error');
+        return;
+      }
+
+      if (id) {
+        const index = menuItems.findIndex(i => i.id === id);
+        if (index !== -1) {
+          menuItems[index] = { id, name, category, price, description, emoji, image, available };
+          // تحديث السلة إن كان الصنف موجوداً فيها
+          const cartItem = cart.find(c => c.id === id);
+          if (cartItem) {
+            cartItem.name = name;
+            cartItem.price = price;
+            cartItem.emoji = emoji;
+            saveCartToStorage();
+            updateCartUI();
           }
-        };
-        req.onsuccess = e => resolve(e.target.result);
-        req.onerror = e => reject(e.target.error);
-      });
-    }
-
-    async function saveUploadedFile(file) {
-      const db = await openFilesDB();
-      const buffer = await file.arrayBuffer();
-      const id = "file_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7);
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(FILE_STORE, "readwrite");
-        const store = tx.objectStore(FILE_STORE);
-        const request = store.put({
-          id,
-          name: file.name,
-          type: file.type || "application/octet-stream",
-          size: file.size,
-          data: buffer
-        });
-        request.onsuccess = () => resolve({ fileId: id, fileName: file.name, fileSize: file.size });
-        request.onerror = e => reject(e.target.error);
-      });
-    }
-
-    async function getUploadedFile(fileId) {
-      if (!fileId) return null;
-      const db = await openFilesDB();
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(FILE_STORE, "readonly");
-        const store = tx.objectStore(FILE_STORE);
-        const request = store.get(fileId);
-        request.onsuccess = e => resolve(e.target.result || null);
-        request.onerror = e => reject(e.target.error);
-      });
-    }
-
-    async function deleteUploadedFile(fileId) {
-      if (!fileId) return;
-      try {
-        const db = await openFilesDB();
-        const tx = db.transaction(FILE_STORE, "readwrite");
-        tx.objectStore(FILE_STORE).delete(fileId);
-      } catch {}
-    }
-
-    function formatBytes(bytes) {
-      if (!bytes || bytes <= 0) return "";
-      const units = ["بايت", "ك.ب", "م.ب", "ج.ب"];
-      let i = 0;
-      let val = bytes;
-      while (val >= 1024 && i < units.length - 1) {
-        val /= 1024;
-        i++;
-      }
-      return `${val.toFixed(i === 0 ? 0 : 1)} ${units[i]}`;
-    }
-
-    function isUserActivated() {
-      if (!session || !session.username || !session.code) return false;
-      return meta.activationCodes.some(
-        c => c.active && c.code.toUpperCase() === String(session.code).toUpperCase()
-      );
-    }
-
-    // عناصر الواجهة
-    const centerFloatingBox = document.getElementById("centerFloatingBox");
-    const closeCenterBtn = document.getElementById("closeCenterBtn");
-    const storeTitleDisplay = document.getElementById("storeTitleDisplay");
-    const storeSubtitleDisplay = document.getElementById("storeSubtitleDisplay");
-    const userStatusPill = document.getElementById("userStatusPill");
-    const openLoginBtn = document.getElementById("openLoginBtn");
-    const logoutUserBtn = document.getElementById("logoutUserBtn");
-    const filtersEl = document.getElementById("categoryFilters");
-    const appsGrid = document.getElementById("appsGrid");
-    const emptyState = document.getElementById("emptyState");
-    const searchInput = document.getElementById("searchInput");
-
-    function renderHeaderAndUserState() {
-      storeTitleDisplay.textContent = meta.storeTitle || DEFAULT_META.storeTitle;
-      storeSubtitleDisplay.textContent = meta.storeSubtitle || DEFAULT_META.storeSubtitle;
-      document.title = meta.storeTitle || DEFAULT_META.storeTitle;
-
-      if (isUserActivated()) {
-        userStatusPill.textContent = `مفعل: ${session.username} (${session.code})`;
-        openLoginBtn.textContent = "تغيير الكود";
-        logoutUserBtn.style.display = "inline-block";
-      } else {
-        userStatusPill.textContent = "زائر — غير مفعل";
-        openLoginBtn.textContent = "تسجيل الدخول / التفعيل";
-        logoutUserBtn.style.display = "none";
-      }
-    }
-
-    function renderFilters() {
-      const cats = ["الكل", ...new Set(meta.apps.map(a => a.category).filter(Boolean))];
-      if (!cats.includes(activeCategory)) activeCategory = "الكل";
-
-      filtersEl.innerHTML = "";
-      cats.forEach(cat => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
-        btn.textContent = cat;
-        btn.addEventListener("click", () => {
-          activeCategory = cat;
-          renderFilters();
-          renderApps();
-        });
-        filtersEl.appendChild(btn);
-      });
-    }
-
-    // نافذة تسجيل الدخول وكود التفعيل
-    const userLoginModal = document.getElementById("userLoginModal");
-    const closeUserLoginBtn = document.getElementById("closeUserLoginBtn");
-    const cancelUserLoginBtn = document.getElementById("cancelUserLoginBtn");
-    const userActivationForm = document.getElementById("userActivationForm");
-    const loginUsername = document.getElementById("loginUsername");
-    const loginActivationCode = document.getElementById("loginActivationCode");
-    const userLoginFeedback = document.getElementById("userLoginFeedback");
-
-    function openUserLoginModal() {
-      userLoginFeedback.textContent = "";
-      if (session) {
-        loginUsername.value = session.username || "";
-        loginActivationCode.value = session.code || "";
-      }
-      userLoginModal.classList.add("open");
-    }
-
-    userActivationForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const uname = loginUsername.value.trim();
-      const code = loginActivationCode.value.trim().toUpperCase();
-      const valid = meta.activationCodes.find(c => c.active && c.code.toUpperCase() === code);
-      if (!valid) {
-        userLoginFeedback.textContent = "كود التفعيل غير صحيح أو متوقف.";
-        return;
-      }
-      saveSession({ username: uname, code: valid.code });
-      userLoginModal.classList.remove("open");
-      renderHeaderAndUserState();
-      renderApps();
-    });
-
-    logoutUserBtn.addEventListener("click", () => {
-      saveSession(null);
-      renderHeaderAndUserState();
-      renderApps();
-    });
-
-    closeUserLoginBtn.addEventListener("click", () => userLoginModal.classList.remove("open"));
-    cancelUserLoginBtn.addEventListener("click", () => userLoginModal.classList.remove("open"));
-    userLoginModal.addEventListener("click", e => {
-      if (e.target === userLoginModal) userLoginModal.classList.remove("open"));
-    });
-
-    // تحميل التطبيق أو فتح نافذة التفعيل
-    async function triggerDownload(app) {
-      if (app.requiresCode && !isUserActivated()) {
-        openUserLoginModal();
-        return;
-      }
-
-      if (app.fileId) {
-        try {
-          const record = await getUploadedFile(app.fileId);
-          if (record && record.data) {
-            const blob = new Blob([record.data], { type: record.type || "application/octet-stream" });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement("a");
-            a.href = url;
-            a.download = record.name || `${app.name}.bin`;
-            document.body.appendChild(a);
-            a.click();
-            a.remove();
-            setTimeout(() => URL.revokeObjectURL(url), 4000);
-            return;
-          }
-        } catch {}
-      }
-
-      if (app.downloadUrl) {
-        window.open(app.downloadUrl, "_blank", "noopener");
-        return;
-      }
-
-      alert("لم يتم إرفاق ملف أو رابط تحميل لهذا التطبيق بعد.");
-    }
-
-    // نافذة تفاصيل التطبيق
-    const appDetailsModal = document.getElementById("appDetailsModal");
-    const detailTitle = document.getElementById("detailTitle");
-    const detailDesc = document.getElementById("detailDesc");
-    const detailMeta = document.getElementById("detailMeta");
-    const detailDownloadBtn = document.getElementById("detailDownloadBtn");
-    const closeDetailBtn = document.getElementById("closeDetailBtn");
-
-    function openAppDetails(app) {
-      detailTitle.textContent = `${app.name} (${app.version || ""})`;
-      detailDesc.textContent = app.description || "";
-      const fileInfo = app.fileName
-        ? `الملف: ${app.fileName}${app.fileSize ? " — " + formatBytes(app.fileSize) : ""}`
-        : app.downloadUrl
-          ? "المصدر: رابط تحميل خارجي"
-          : "الملف: غير مرفق بعد";
-      detailMeta.textContent = `${fileInfo} | ${app.requiresCode ? "يتطلب كود تفعيل" : "متاح للجميع"}`;
-      detailDownloadBtn.onclick = () => triggerDownload(app);
-      appDetailsModal.classList.add("open");
-    }
-
-    closeDetailBtn.addEventListener("click", () => appDetailsModal.classList.remove("open"));
-    appDetailsModal.addEventListener("click", e => {
-      if (e.target === appDetailsModal) appDetailsModal.classList.remove("open");
-    });
-
-    function renderApps() {
-      const q = searchQuery.trim().toLowerCase();
-      const unlocked = isUserActivated();
-
-      const filtered = meta.apps.filter(app => {
-        const matchCat = activeCategory === "الكل" || app.category === activeCategory;
-        const matchText =
-          !q ||
-          String(app.name || "").toLowerCase().includes(q) ||
-          String(app.category || "").toLowerCase().includes(q) ||
-          String(app.description || "").toLowerCase().includes(q);
-        return matchCat && matchText;
-      });
-
-      appsGrid.innerHTML = "";
-      if (!filtered.length) {
-        emptyState.style.display = "block";
-        return;
-      }
-
-      emptyState.style.display = "none";
-      filtered.forEach(app => {
-        const card = document.createElement("article");
-        card.className = "card";
-        const needsActivation = Boolean(app.requiresCode) && !unlocked;
-        const statusLabel = app.requiresCode
-          ? (unlocked ? `<span class="unlock-note">مفعّل للتحميل</span>` : `<span class="lock-note">يتطلب كود تفعيل</span>`)
-          : `<span class="unlock-note">متاح مباشرة</span>`;
-        const sizeText = app.fileSize ? formatBytes(app.fileSize) : (app.downloadUrl ? "رابط خارجي" : "بانتظار الملف");
-
-        card.innerHTML = `
-          <div class="card-top">
-            <h2 class="app-title">${app.name}</h2>
-            <span class="ver-badge">${app.version || "v1.0"}</span>
-          </div>
-          <span class="cat-tag">${app.category || "عام"}</span>
-          <p class="desc">${app.description || ""}</p>
-          <div class="meta-row">
-            <span>${sizeText}</span>
-            ${statusLabel}
-          </div>
-          <div class="actions">
-            <button class="btn btn-primary" type="button">${needsActivation ? "تفعيل وتحميل" : "تحميل"}</button>
-            <button class="btn btn-secondary" type="button">التفاصيل</button>
-          </div>
-        `;
-
-        const [dlBtn, detBtn] = card.querySelectorAll("button");
-        dlBtn.addEventListener("click", () => triggerDownload(app));
-        detBtn.addEventListener("click", () => openAppDetails(app));
-        appsGrid.appendChild(card);
-      });
-    }
-
-    // لوحة تحكم المالك
-    const openOwnerBtn = document.getElementById("openOwnerBtn");
-    const ownerModal = document.getElementById("ownerModal");
-    const closeOwnerBtn = document.getElementById("closeOwnerBtn");
-    const ownerLoginBox = document.getElementById("ownerLoginBox");
-    const ownerPanelContent = document.getElementById("ownerPanelContent");
-    const ownerPinInput = document.getElementById("ownerPinInput");
-    const ownerLoginBtn = document.getElementById("ownerLoginBtn");
-    const ownerLoginError = document.getElementById("ownerLoginError");
-
-    let isOwnerUnlocked = false;
-
-    function openOwnerModal() {
-      ownerModal.classList.add("open");
-      if (isOwnerUnlocked) {
-        ownerLoginBox.style.display = "none";
-        ownerPanelContent.style.display = "block";
-        populateOwnerPanel();
-      } else {
-        ownerLoginBox.style.display = "block";
-        ownerPanelContent.style.display = "none";
-        ownerPinInput.value = "";
-        ownerLoginError.style.display = "none";
-      }
-    }
-
-    ownerLoginBtn.addEventListener("click", () => {
-      if (ownerPinInput.value.trim() === String(meta.ownerPin)) {
-        isOwnerUnlocked = true;
-        ownerLoginError.style.display = "none";
-        ownerLoginBox.style.display = "none";
-        ownerPanelContent.style.display = "block";
-        populateOwnerPanel();
-      } else {
-        ownerLoginError.style.display = "block";
-      }
-    });
-
-    closeOwnerBtn.addEventListener("click", () => ownerModal.classList.remove("open"));
-    ownerModal.addEventListener("click", e => {
-      if (e.target === ownerModal) ownerModal.classList.remove("open");
-    });
-
-    document.querySelectorAll(".admin-tab").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".admin-tab").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const target = btn.dataset.tab;
-        document.querySelectorAll(".admin-tab-panel").forEach(p => {
-          p.style.display = p.id === target ? "block" : "none";
-        });
-      });
-    });
-
-    const appUploadForm = document.getElementById("appUploadForm");
-    const editAppId = document.getElementById("editAppId");
-    const appNameInput = document.getElementById("appNameInput");
-    const appCategoryInput = document.getElementById("appCategoryInput");
-    const appVersionInput = document.getElementById("appVersionInput");
-    const appRequiresCodeInput = document.getElementById("appRequiresCodeInput");
-    const appFileInput = document.getElementById("appFileInput");
-    const appUrlInput = document.getElementById("appUrlInput");
-    const appDescInput = document.getElementById("appDescInput");
-    const saveAppBtn = document.getElementById("saveAppBtn");
-    const cancelEditAppBtn = document.getElementById("cancelEditAppBtn");
-    const uploadStatusMsg = document.getElementById("uploadStatusMsg");
-    const ownerAppsList = document.getElementById("ownerAppsList");
-
-    function resetAppForm() {
-      editAppId.value = "";
-      appUploadForm.reset();
-      appVersionInput.value = "v1.0.0";
-      appRequiresCodeInput.value = "true";
-      saveAppBtn.textContent = "نشر التطبيق";
-      cancelEditAppBtn.style.display = "none";
-    }
-
-    cancelEditAppBtn.addEventListener("click", () => {
-      resetAppForm();
-      uploadStatusMsg.textContent = "";
-    });
-
-    appUploadForm.addEventListener("submit", async e => {
-      e.preventDefault();
-      uploadStatusMsg.textContent = "جاري حفظ البيانات والملف...";
-
-      const existingId = editAppId.value ? Number(editAppId.value) : null;
-      const existingApp = existingId ? meta.apps.find(a => a.id === existingId) : null;
-
-      let fileId = existingApp ? existingApp.fileId : null;
-      let fileName = existingApp ? existingApp.fileName : "";
-      let fileSize = existingApp ? existingApp.fileSize : 0;
-
-      const selectedFile = appFileInput.files && appFileInput.files[0];
-      if (selectedFile) {
-        try {
-          if (fileId) await deleteUploadedFile(fileId);
-          const saved = await saveUploadedFile(selectedFile);
-          fileId = saved.fileId;
-          fileName = saved.fileName;
-          fileSize = saved.fileSize;
-        } catch (err) {
-          uploadStatusMsg.textContent = "تعذر حفظ الملف في قاعدة المتصفح، يمكنك وضع رابط مباشر بدلاً من ذلك.";
+          showToast('تم تعديل الصنف بنجاح');
         }
-      }
-
-      const payload = {
-        name: appNameInput.value.trim(),
-        category: appCategoryInput.value.trim() || "عام",
-        version: appVersionInput.value.trim() || "v1.0",
-        requiresCode: appRequiresCodeInput.value === "true",
-        fileId,
-        fileName,
-        fileSize,
-        downloadUrl: appUrlInput.value.trim(),
-        description: appDescInput.value.trim()
-      };
-
-      if (existingId && existingApp) {
-        meta.apps = meta.apps.map(a => a.id === existingId ? { ...a, ...payload } : a);
       } else {
-        const nextId = meta.apps.reduce((m, a) => Math.max(m, Number(a.id) || 0), 0) + 1;
-        meta.apps.push({ id: nextId, ...payload });
+        const newItem = {
+          id: Date.now().toString(),
+          name,
+          category,
+          price,
+          description,
+          emoji,
+          image,
+          available
+        };
+        menuItems.unshift(newItem);
+        showToast('تمت إضافة الصنف الجديد للقائمة');
       }
 
-      saveMeta();
-      resetAppForm();
-      renderFilters();
-      renderApps();
-      renderOwnerAppsList();
-      uploadStatusMsg.textContent = "تم حفظ التطبيق وتحديث المتجر.";
-    });
-
-    function renderOwnerAppsList() {
-      ownerAppsList.innerHTML = "";
-      if (!meta.apps.length) {
-        ownerAppsList.innerHTML = `<div class="list-item">لا توجد تطبيقات مضافة حالياً.</div>`;
-        return;
-      }
-
-      meta.apps.forEach(app => {
-        const row = document.createElement("div");
-        row.className = "list-item";
-        const sourceInfo = app.fileName ? `ملف: ${app.fileName}` : (app.downloadUrl ? "رابط خارجي" : "بدون ملف");
-        row.innerHTML = `
-          <div>
-            <strong>${app.name}</strong> (${app.version || ""}) — ${app.category} • <span>${sourceInfo}</span> • <em>${app.requiresCode ? "بكود" : "مجاني"}</em>
-          </div>
-          <div class="item-actions">
-            <button class="mini-btn btn-primary" type="button">تعديل</button>
-            <button class="mini-btn btn-danger" type="button">حذف</button>
-          </div>
-        `;
-        const [editBtn, delBtn] = row.querySelectorAll("button");
-
-        editBtn.addEventListener("click", () => {
-          editAppId.value = app.id;
-          appNameInput.value = app.name;
-          appCategoryInput.value = app.category;
-          appVersionInput.value = app.version || "v1.0";
-          appRequiresCodeInput.value = app.requiresCode ? "true" : "false";
-          appUrlInput.value = app.downloadUrl || "";
-          appDescInput.value = app.description || "";
-          saveAppBtn.textContent = "حفظ التعديل";
-          cancelEditAppBtn.style.display = "inline-block";
-          uploadStatusMsg.textContent = app.fileName ? `الملف الحالي: ${app.fileName} (اختر ملفاً جديداً فقط إذا أردت استبداله)` : "";
-        });
-
-        delBtn.addEventListener("click", async () => {
-          if (app.fileId) await deleteUploadedFile(app.fileId);
-          meta.apps = meta.apps.filter(a => a.id !== app.id);
-          saveMeta();
-          renderFilters();
-          renderApps();
-          renderOwnerAppsList();
-        });
-
-        ownerAppsList.appendChild(row);
-      });
+      saveMenuToStorage();
+      renderAdminTable();
+      renderCustomerMenu();
+      closeItemModal();
     }
 
-    // إدارة أكواد التفعيل
-    const activationCodeForm = document.getElementById("activationCodeForm");
-    const newCodeValue = document.getElementById("newCodeValue");
-    const newCodeNote = document.getElementById("newCodeNote");
-    const ownerCodesList = document.getElementById("ownerCodesList");
-
-    activationCodeForm.addEventListener("submit", e => {
-      e.preventDefault();
-      const code = newCodeValue.value.trim().toUpperCase();
-      const note = newCodeNote.value.trim() || "كود تفعيل";
-      if (!code) return;
-
-      const idx = meta.activationCodes.findIndex(c => c.code.toUpperCase() === code);
-      if (idx >= 0) {
-        meta.activationCodes[idx].note = note;
-        meta.activationCodes[idx].active = true;
+    // استعادة البيانات الافتراضية
+    function confirmResetModal(show) {
+      const modal = document.getElementById('resetConfirmModal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
       } else {
-        meta.activationCodes.push({ code, note, active: true });
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
       }
+    }
 
-      saveMeta();
-      activationCodeForm.reset();
-      renderOwnerCodesList();
-      renderHeaderAndUserState();
-      renderApps();
-    });
+    function resetToDefaultData() {
+      menuItems = [...DEFAULT_MENU_ITEMS];
+      saveMenuToStorage();
+      renderAdminTable();
+      renderCustomerMenu();
+      confirmResetModal(false);
+      showToast('تمت استعادة القائمة الافتراضية');
+    }
 
-    function renderOwnerCodesList() {
-      ownerCodesList.innerHTML = "";
-      if (!meta.activationCodes.length) {
-        ownerCodesList.innerHTML = `<div class="list-item">لا توجد أكواد تفعيل مضافة.</div>`;
-        return;
-      }
+    // نظام الإشعارات السريعة (Toast)
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const bgClass = type === 'error' ? 'bg-rose-600' : 'bg-stone-900';
 
-      meta.activationCodes.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.className = "list-item";
-        row.innerHTML = `
-          <div>
-            <strong>${item.code}</strong> — <span>${item.note || ""}</span> (${item.active ? "مفعل" : "متوقف"})
-          </div>
-          <div class="item-actions">
-            <button class="mini-btn btn-secondary" type="button">${item.active ? "تعطيل" : "تفعيل"}</button>
-            <button class="mini-btn btn-danger" type="button">حذف</button>
-          </div>
-        `;
-        const [toggleBtn, delBtn] = row.querySelectorAll("button");
+      toast.className = `${bgClass} text-white text-xs sm:text-sm font-bold px-4 py-3 rounded-2xl shadow-lg flex items-center gap-2 transition-all duration-300 opacity-0 translate-y-2`;
+      toast.innerHTML = `<span>${type === 'error' ? '⚠️' : '✅'}</span><span>${message}</span>`;
 
-        toggleBtn.addEventListener("click", () => {
-          meta.activationCodes[idx].active = !meta.activationCodes[idx].active;
-          saveMeta();
-          renderOwnerCodesList();
-          renderHeaderAndUserState();
-          renderApps();
-        });
-
-        delBtn.addEventListener("click", () => {
-          meta.activationCodes.splice(idx, 1);
-          saveMeta();
-          renderOwnerCodesList();
-          renderHeaderAndUserState();
-          renderApps();
-        });
-
-        ownerCodesList.appendChild(row);
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('opacity-0', 'translate-y-2');
       });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 2800);
     }
 
-    // إعدادات المتجر
-    const setStoreTitle = document.getElementById("setStoreTitle");
-    const setStoreSubtitle = document.getElementById("setStoreSubtitle");
-    const setOwnerPin = document.getElementById("setOwnerPin");
-    const saveStoreSettingsBtn = document.getElementById("saveStoreSettingsBtn");
-    const resetStoreBtn = document.getElementById("resetStoreBtn");
-
-    saveStoreSettingsBtn.addEventListener("click", () => {
-      meta.storeTitle = setStoreTitle.value.trim() || DEFAULT_META.storeTitle;
-      meta.storeSubtitle = setStoreSubtitle.value.trim() || DEFAULT_META.storeSubtitle;
-      meta.ownerPin = setOwnerPin.value.trim() || DEFAULT_META.ownerPin;
-      saveMeta();
-      renderHeaderAndUserState();
-      alert("تم حفظ إعدادات المتجر.");
-    });
-
-    resetStoreBtn.addEventListener("click", () => {
-      meta = JSON.parse(JSON.stringify(DEFAULT_META));
-      saveMeta();
-      saveSession(null);
-      populateOwnerPanel();
-      renderHeaderAndUserState();
-      renderFilters();
-      renderApps();
-    });
-
-    function populateOwnerPanel() {
-      renderOwnerAppsList();
-      renderOwnerCodesList();
-      setStoreTitle.value = meta.storeTitle;
-      setStoreSubtitle.value = meta.storeSubtitle;
-      setOwnerPin.value = meta.ownerPin;
-    }
-
-    closeCenterBtn.addEventListener("click", () => centerFloatingBox.classList.add("hidden"));
-    openLoginBtn.addEventListener("click", openUserLoginModal);
-    openOwnerBtn.addEventListener("click", openOwnerModal);
-
-    searchInput.addEventListener("input", e => {
-      searchQuery = e.target.value;
-      renderApps();
-    });
-
-    renderHeaderAndUserState();
-    renderFilters();
-    renderApps();
+    // تشغيل التطبيق عند تحميل الصفحة
+    window.addEventListener('DOMContentLoaded', initApp);
   </script>
 </body>
 </html>
